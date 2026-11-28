@@ -1,0 +1,23 @@
+@import '../gestion-textos/gestion-textos.css';
+
+/* Pantalla B-12.1: modal compacto con filas alineadas al diseño del PDF. */
+.modal-prestamo { width:min(510px,96vw); }
+.modal-prestamo .guia-form-fila { grid-template-columns:118px minmax(0,1fr); align-items:center; gap:9px; margin:7px 0; }
+.modal-prestamo .guia-form-fila > label { white-space:nowrap; }
+.modal-prestamo .fecha-prestamo { display:grid; grid-template-columns:minmax(0,1fr) 36px; align-items:center; gap:7px; min-width:0; }
+.modal-prestamo .fecha-prestamo > input[type="text"] { width:100%; min-width:0; height:32px!important; padding:5px 10px; text-align:left; letter-spacing:.45px; font-variant-numeric:tabular-nums; }
+.modal-prestamo .contenedor-calendario { position:relative; display:flex; width:36px; height:32px; align-items:center; justify-content:center; }
+.modal-prestamo .calendario-boton { width:36px; height:32px; padding:5px; border:1px solid #b6bdc5; border-radius:3px; background:#fff; display:grid; place-items:center; cursor:pointer; }
+.modal-prestamo .calendario-boton:hover { background:#e5f1fa; }
+.modal-prestamo .calendario-boton:focus-visible { outline:2px solid #267bb8; outline-offset:2px; }
+.modal-prestamo .calendario-boton img { width:18px; height:18px; object-fit:contain; display:block; }
+/* El control nativo queda disponible para showPicker(), pero NUNCA muestra números. */
+.modal-prestamo .calendario-nativo { position:absolute!important; top:15px; left:17px; width:1px!important; min-width:0!important; height:1px!important; padding:0!important; opacity:0; pointer-events:none; border:0!important; overflow:hidden; }
+.modal-prestamo .detalle-ejemplares-prestamo { margin-top:13px; }
+.modal-prestamo .detalle-ejemplares-prestamo h3 { font-size:12px; margin-bottom:6px; }
+.modal-prestamo .columna-mas { width:36px; text-align:center; }
+.modal-prestamo .guia-tabla th,.modal-prestamo .guia-tabla td { padding:5px; vertical-align:middle; height:auto; }
+.modal-prestamo .detalle-ejemplares-prestamo .guia-tabla tbody tr { height:45px; }
+.modal-prestamo .detalle-ejemplares-prestamo .guia-tabla td select { display:block; box-sizing:border-box; width:100%; min-width:0; height:34px!important; min-height:34px; font-size:12px; line-height:normal; padding:5px 28px 5px 8px; vertical-align:middle; background-color:white; }
+.modal-prestamo .detalle-ejemplares-prestamo .guia-boton-icono { display:inline-grid; place-items:center; width:28px; height:28px; }
+@media(max-width:430px) { .modal-prestamo { padding-left:10px; padding-right:10px; } .modal-prestamo .guia-form-fila {grid-template-columns:100px minmax(0,1fr);gap:5px;} }

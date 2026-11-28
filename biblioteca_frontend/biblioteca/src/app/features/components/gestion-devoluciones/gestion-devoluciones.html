@@ -1,0 +1,36 @@
+<section class="panel-guia" [attr.aria-label]="modoAnulacion?'B-14 Anulación de devoluciones':'B-13 Gestión Devoluciones'">
+<header class="guia-encabezado"><h2>{{modoAnulacion?'Anular Devoluciones:':'Gestión Devoluciones:'}}</h2></header>
+
+<div class="guia-filtros">
+<label class="guia-campo fecha-manual">Fecha Inicio: <input type="text" maxlength="20" inputmode="numeric" placeholder="__/__/____" [value]="desdeTexto" (input)="escribirFecha($event,'desde')" (keydown)="teclaFecha($event)" (keyup.enter)="aplicar()" aria-label="Fecha inicio DD/MM/AAAA"></label>
+<label class="guia-campo fecha-manual">Fecha Fin: <input type="text" maxlength="20" inputmode="numeric" placeholder="__/__/____" [value]="hastaTexto" (input)="escribirFecha($event,'hasta')" (keydown)="teclaFecha($event)" (keyup.enter)="aplicar()" aria-label="Fecha fin DD/MM/AAAA"></label>
+<label class="guia-campo ancho">Estudiante: <input placeholder="Nombre y apellidos" [(ngModel)]="filtro" (keyup.enter)="aplicar()"></label>
+@if(!modoAnulacion){<label class="guia-campo">Nro. Inventario: <input type="number" min="1" [(ngModel)]="inventario" (change)="paginaActual=1" aria-label="Número de inventario"></label>}
+<button class="guia-buscar" type="button" (click)="aplicar()"><img src="img/bootstrap/buscar.svg" alt=""> Buscar</button>
+<div class="guia-estados">
+@if(!modoAnulacion){<label><input type="radio" name="devEstado" value="P" [(ngModel)]="estado" (change)="paginaActual=1">Prestados</label><label><input type="radio" name="devEstado" value="D" [(ngModel)]="estado" (change)="paginaActual=1">Devueltos</label>}
+@else{<label><input type="radio" name="devAnulacionEstado" value="A" [(ngModel)]="estado" (change)="paginaActual=1">Activos</label><label><input type="radio" name="devAnulacionEstado" value="B" [(ngModel)]="estado" (change)="paginaActual=1">Bajas</label><label><input type="radio" name="devAnulacionEstado" value="T" [(ngModel)]="estado" (change)="paginaActual=1">Todos</label>}
+</div></div>
+<div class="guia-tabla-wrap"><table class="guia-tabla">
+@if(!modoAnulacion){<thead><tr><th class="guia-accion">#</th><th>CodPres.</th><th>Fecha</th><th>Estudiante</th><th>F. Inicio</th><th>F. Fin</th><th>Tipo Pres.</th><th>Estado</th></tr></thead><tbody>
+@for(p of paginaPrestamos;track p.codp){<tr [class.guia-seleccionada]="seleccionado?.codp===p.codp"><td class="guia-accion"><input type="radio" name="devPrestamo" [checked]="seleccionado?.codp===p.codp" (change)="seleccionar(p)" [attr.aria-label]="'Seleccionar préstamo '+p.codp"></td><td>{{p.codp}}</td><td>{{p.fecha}}</td><td>{{p.persona}}</td><td>{{p.fini}}</td><td>{{p.ffin}}</td><td>{{p.tipopres===1?'Domicilio':'Sala'}}</td><td class="guia-estado"><img src="img/bootstrap/activo.svg" alt="Activo"></td></tr>}
+@empty{<tr><td colspan="8" class="guia-vacio">No se encontraron préstamos.</td></tr>}
+</tbody>}
+@else{<thead><tr><th class="guia-accion">#</th><th>Cod.Dev.</th><th>Fecha</th><th>Estudiante</th><th>Cod.Pres.</th><th>Estado</th><th class="guia-accion">B</th></tr></thead><tbody>
+@for(d of paginaDevoluciones;track d.codd){<tr [class.guia-seleccionada]="seleccionadaDevolucion?.codd===d.codd"><td class="guia-accion"><input type="radio" name="devolucionElegida" [checked]="seleccionadaDevolucion?.codd===d.codd" (change)="seleccionarDevolucion(d)" [attr.aria-label]="'Devolución '+d.codd"></td><td>{{d.codd}}</td><td>{{d.fecha}}</td><td>{{d.nombre}} {{d.ap}} {{d.am}}</td><td>{{d.codp}}</td><td class="guia-estado"><img [src]="d.estado===1?'img/bootstrap/activo.svg':'img/bootstrap/baja.svg'" [alt]="d.estado===1?'Activo':'Anulado'"></td><td class="guia-accion">@if(d.estado===1){<button class="guia-icono" type="button" title="Anular devolución" (click)="anularDevolucion(d)"><img src="img/bootstrap/eliminar.svg" alt="Anular"></button>}</td></tr>}
+@empty{<tr><td colspan="7" class="guia-vacio">No se encontraron devoluciones.</td></tr>}
+</tbody>}
+</table></div>
+<nav class="guia-paginador" aria-label="Páginas"><button type="button" (click)="irPagina(paginaActual-1)" [disabled]="paginaActual===1">&lt;&lt;</button>@for(n of paginasVisibles;track n){<button type="button" [class.actual]="n===paginaActual" (click)="irPagina(n)">{{n}}</button>}<button type="button" (click)="irPagina(paginaActual+1)" [disabled]="paginaActual===totalPaginas">&gt;&gt;</button></nav>
+@if(!modoAnulacion){<div class="guia-detalle"><h3>DETALLE DE PRÉSTAMO:</h3><div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th>Cod. Inv.</th><th>Título Ejemplar</th><th>Estado</th><th class="guia-accion">Devolver</th></tr></thead><tbody>
+@if(seleccionado){@for(d of seleccionado.detalles;track d.codinv){<tr><td>{{d.codinv}}</td><td>{{d.titulo}}</td><td class="guia-estado">@if(d.estado===1){<img src="img/bootstrap/baja.svg" alt="Prestado">}@else{<img src="img/bootstrap/activo.svg" alt="Devuelto">}</td><td class="guia-accion"><input type="checkbox" [disabled]="d.estado===0" [checked]="seleccionados.includes(d.codinv)" (change)="marcar(d.codinv,$any($event.target).checked)" [attr.aria-label]="'Devolver '+d.codinv"></td></tr>}}
+@else{<tr><td colspan="4" class="guia-vacio">Seleccione un préstamo para visualizar los ejemplares.</td></tr>}
+</tbody></table></div><div class="guia-centro"><button type="button" class="guia-boton" (click)="guardarDevolucion()" [disabled]="!seleccionado || seleccionados.length===0">Guardar Devolución</button></div></div>}
+@if(modoAnulacion){<div class="guia-detalle" aria-label="Detalle de devoluciones"><h3>D E T A L L E &nbsp; D E &nbsp; D E V O L U C I O N E S:</h3><div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th>Título Ejemplar</th></tr></thead><tbody>
+@if(seleccionadaDevolucion){@for(e of seleccionadaDevolucion.detalles;track e.codinv){<tr><td>{{e.titulo}} ({{e.codinv}})</td></tr>}@empty{<tr><td class="guia-vacio">Esta devolución no tiene ejemplares.</td></tr>}}
+@else{<tr><td class="guia-vacio">Seleccione una devolución para visualizar sus ejemplares.</td></tr>}
+</tbody></table></div></div>}
+</section>
+
+@if(confirmacion){<app-modal-mensaje titulo="" [mensaje]="confirmacion" [confirmar]="true" (aceptarClick)="aceptarConfirmacion()" (cancelarClick)="cancelarConfirmacion()"/>}
+@if(mensaje && !confirmacion){<app-modal-mensaje [titulo]="error?'Atención':'Aviso'" [mensaje]="mensaje" (aceptarClick)="mensaje=''"/>}

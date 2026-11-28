@@ -1,0 +1,76 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+:root { color-scheme: light; }
+ion-content { --color: #253f50; }
+
+
+/* Confirmación de cierre de sesión (Ionic 7): modal centrado con bordes redondeados. */
+ion-alert.biblioteca-confirmar-salida {
+  --background: #ffffff;
+  --backdrop-opacity: 0.46;
+  --max-width: 360px;
+  --min-width: 290px;
+}
+ion-alert.biblioteca-confirmar-salida .alert-wrapper {
+  width: min(90vw, 360px);
+  border-radius: 24px;
+  border: 1px solid #e6edf4;
+  box-shadow: 0 22px 56px rgba(19, 52, 80, 0.24);
+  overflow: hidden;
+}
+ion-alert.biblioteca-confirmar-salida .alert-head {
+  padding: 26px 24px 8px;
+  text-align: center;
+}
+ion-alert.biblioteca-confirmar-salida .alert-title {
+  color: #153f5c;
+  font-size: 21px;
+  font-weight: 800;
+}
+ion-alert.biblioteca-confirmar-salida .alert-message {
+  color: #617387;
+  font-size: 15px;
+  line-height: 1.55;
+  text-align: center;
+  padding: 10px 24px 22px;
+}
+ion-alert.biblioteca-confirmar-salida .alert-button-group {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 0 18px 20px;
+}
+ion-alert.biblioteca-confirmar-salida .alert-button {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 46px;
+  margin: 0;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: none;
+}
+ion-alert.biblioteca-confirmar-salida .alert-button-inner {
+  justify-content: center;
+}
+ion-alert.biblioteca-confirmar-salida .alert-button.salida-cancelar {
+  background: #edf3f8;
+  color: #244b68;
+}
+ion-alert.biblioteca-confirmar-salida .alert-button.salida-confirmar {
+  background: #116da7;
+  color: #ffffff;
+}
+ion-alert.biblioteca-confirmar-salida .alert-button:focus-visible {
+  outline: 3px solid #9bc8ea;
+  outline-offset: 2px;
+}

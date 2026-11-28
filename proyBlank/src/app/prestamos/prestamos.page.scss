@@ -1,0 +1,32 @@
+ion-content.prestamos-pagina { --background: #f4f7fb; }
+.contenedor { max-width: 640px; margin: auto; padding: 23px 15px 44px; }
+.bienvenida { padding: 6px 7px 17px; }
+.etiqueta { color: #4088b0; font-size: 11px; font-weight: 800; letter-spacing: .15em; margin: 0; }
+h1 { color: #163a50; font-size: 27px; font-weight: 800; margin: 6px 0; }
+.bienvenida > p:last-child { color: #647785; font-size: 13px; margin: 6px 0 0; }
+.prestamo { overflow: hidden; border-radius: 12px; margin: 12px 0; background: white;
+  border: 1px solid #e2eaf0; box-shadow: 0 3px 9px #173c5910; }
+.encabezado { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 17px 12px;
+  border: 0; background: #fff; text-align: left; cursor: pointer; }
+.numero { flex: 1; font-size: 16px; color: #a41620; font-weight: 800; }
+.encabezado ion-icon { color: #4e7085; transition: transform .2s; font-size: 19px; }
+.encabezado ion-icon.girado { transform: rotate(180deg); }
+.estado { font-size: 11px; font-weight: 800; padding: 5px 8px; background: #e4f5e9; color: #1e7b43; border-radius: 20px; }
+.estado.anulado { background: #f9e9e9; color: #b33939; }
+.datos { padding: 0 17px 13px; color: #5b6a79; font-size: 12px; }
+.datos p { margin: 4px 0; }.datos strong { color: #394e61; }
+.detalle { border-top: 1px solid #e4eaf0; padding: 13px 17px 14px; background: #f9fbfd; }
+h3 { font-size: 14px; font-weight: 800; color: #245c7e; margin: 2px 0 12px; }
+.libro { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px dashed #dce4e8; }
+.libro ion-icon { font-size: 20px; color: #4488b1; flex-shrink: 0; }
+.libro > div { flex: 1; }.libro strong { display: block; font-size: 13px; color: #273a48; }
+.libro small { display: block; margin-top: 5px; color: #6c7986; font-size: 11px; }
+.situacion { color: #b15724; background: #fff3e5; padding: 5px 7px; border-radius: 20px;
+  font-size: 10px; white-space: nowrap; font-weight: 700; }
+.situacion.devuelto { color: #28734d; background: #eaf6ed; }
+.cargando { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 22px 5px; color: #697986; font-size: 14px; }
+.vacio { border: 1px dashed #c6dbe9; text-align: center; padding: 36px 22px; border-radius: 12px; background: white; }
+.vacio ion-icon { font-size: 36px; color: #78a9c1; }.vacio h2 { font-size: 17px; color: #295971; }
+.vacio p, .sin-libros { color: #798796; font-size: 13px; line-height: 1.5; }
+.mensaje-error { border-left: 3px solid #bb3333; color: #9f2929; background: #fff0f0; padding: 12px 13px;
+  border-radius: 6px; margin: 12px 0; font-size: 13px; }

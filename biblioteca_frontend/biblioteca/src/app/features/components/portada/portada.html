@@ -1,0 +1,25 @@
+<main class="portada" aria-label="Presentación de la biblioteca UAJMS">
+  <section class="bienvenida">
+    <div class="contenido">
+      <span class="etiqueta">UNIVERSIDAD AUTÓNOMA JUAN MISAEL SARACHO · TARIJA</span>
+      <h1>Bienvenidos a nuestra <span>Biblioteca</span></h1>
+      <p class="descripcion">Un espacio para descubrir conocimientos, consultar nuestro catálogo y gestionar los recursos bibliográficos de la universidad.</p>
+      <div class="acciones">
+        <button type="button" (click)="consultarCatalogo.emit()">Explorar catálogo <span aria-hidden="true">→</span></button>
+        <button type="button" class="secundario" (click)="iniciarSesion.emit()">Ingresar al sistema</button>
+      </div>
+    </div>
+    <div class="arte" aria-hidden="true">
+      <div class="circulo"><img src="img/logo-biblioteca.jpg" alt=""></div>
+      <div class="estante"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="estante dos"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="estante tres"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+  </section>
+  <section class="servicios" aria-label="Nuestros servicios">
+    <article><div class="numero">01</div><h2>Catálogo bibliográfico</h2><p>Consulte los libros, títulos, autores y editoriales disponibles.</p></article>
+    <article><div class="numero">02</div><h2>Préstamo de ejemplares</h2><p>Registre préstamos y devoluciones con el personal autorizado.</p></article>
+    <article><div class="numero">03</div><h2>Biblioteca móvil</h2><p>Acceda al historial y detalle de sus préstamos desde Android.</p></article>
+  </section>
+  <footer>Biblioteca UAJMS · Sistema de Control e Inventario Bibliotecario · Taller I</footer>
+</main>

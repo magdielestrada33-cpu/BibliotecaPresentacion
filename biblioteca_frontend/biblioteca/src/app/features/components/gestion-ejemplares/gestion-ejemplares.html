@@ -1,0 +1,37 @@
+<section class="panel-guia" aria-label="B-11 Gestión de Ejemplares">
+ <header class="guia-encabezado"><h2>Gestión Ejemplares:</h2></header>
+ 
+ <div class="guia-filtros">
+  <label class="guia-campo ancho">Filtro: <input placeholder="Título" [(ngModel)]="filtroTexto" (keyup.enter)="filtrarTextos()"></label>
+  <label class="guia-campo">Editorial: <select [(ngModel)]="editorial" (change)="cambiarFiltroTextos()"><option [ngValue]="0">Editoriales...</option>@for(e of editoriales;track e.code){<option [ngValue]="e.code">{{e.nombre}}</option>}</select></label>
+  <label class="guia-campo">Áreas: <select [(ngModel)]="area" (change)="cambiarFiltroTextos()"><option [ngValue]="0">Áreas...</option>@for(a of areas;track a.coda){<option [ngValue]="a.coda">{{a.nombre}}</option>}</select></label>
+  <label class="guia-campo">Tipos: <select [(ngModel)]="tipo" (change)="cambiarFiltroTextos()"><option [ngValue]="0">Tipos...</option>@for(t of tipos;track t.codtipo){<option [ngValue]="t.codtipo">{{t.nombre}}</option>}</select></label>
+  <div class="guia-estados"><label><input type="radio" name="estadoTextoE" value="A" [(ngModel)]="estadoTexto" (change)="cambiarFiltroTextos()">Activos</label><label><input type="radio" name="estadoTextoE" value="B" [(ngModel)]="estadoTexto" (change)="cambiarFiltroTextos()">Bajas</label><label><input type="radio" name="estadoTextoE" value="T" [(ngModel)]="estadoTexto" (change)="cambiarFiltroTextos()">Todos</label></div>
+ </div>
+ <div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th class="guia-accion">#</th><th>Título</th><th>Área</th><th>Editorial</th><th>Tipos</th><th class="guia-estado">Estado</th></tr></thead><tbody>
+  @for(t of paginaListaTextos;track t.codt){<tr [class.guia-seleccionada]="codt===t.codt"><td class="guia-accion"><input type="radio" name="textoEjemplar" [checked]="codt===t.codt" (change)="seleccionarTexto(t)" [attr.aria-label]="'Seleccionar '+t.titulo"></td><td>{{t.titulo}}</td><td>{{t.area}}</td><td>{{t.editorial}}</td><td>{{nombresTipos(t)}}</td><td class="guia-estado"><img [src]="t.estado===1?'img/bootstrap/activo.svg':'img/bootstrap/baja.svg'" [alt]="t.estado===1?'Activo':'Baja'"></td></tr>}
+  @empty{<tr><td class="guia-vacio" colspan="6">No existen textos para mostrar.</td></tr>}
+ </tbody></table></div>
+ <nav class="guia-paginador" aria-label="Páginas de textos"><button type="button" [disabled]="paginaTextos===1" (click)="irPaginaTextos(paginaTextos-1)">&lt;&lt;</button>@for(n of paginasVisiblesTextos;track n){<button type="button" [class.actual]="n===paginaTextos" (click)="irPaginaTextos(n)">{{n}}</button>}<button type="button" [disabled]="paginaTextos===totalPaginasTextos" (click)="irPaginaTextos(paginaTextos+1)">&gt;&gt;</button></nav>
+ <div class="guia-detalle"><h3>.: DETALLE DE EJEMPLARES :.</h3>
+ <div class="guia-filtros"><div class="guia-estados"><label><input type="radio" name="estadoEjemplar" value="A" [(ngModel)]="estado" (change)="paginaActual=1">Activos</label><label><input type="radio" name="estadoEjemplar" value="B" [(ngModel)]="estado" (change)="paginaActual=1">Bajas</label><label><input type="radio" name="estadoEjemplar" value="T" [(ngModel)]="estado" (change)="paginaActual=1">Todos</label></div>
+ <button type="button" class="guia-nuevo" title="Adicionar ejemplar" [disabled]="codt===0" (click)="nuevo()"><img src="img/bootstrap/nuevo.svg" alt="Nuevo ejemplar"></button></div>
+ <div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th>CodInv.</th><th>Disponible</th><th>Estado</th><th class="guia-accion">M</th><th class="guia-accion">B</th><th class="guia-accion">H</th></tr></thead><tbody>
+ @for(e of pagina;track e.codinv){<tr><td>{{e.codinv}}</td><td>{{e.disponible===1?'Libre':'Ocupado'}}</td><td class="guia-estado"><img [src]="e.estado===1?'img/bootstrap/activo.svg':'img/bootstrap/baja.svg'" [alt]="e.estado===1?'Activo':'Baja'"></td>
+ <td class="guia-accion"><button type="button" class="guia-icono" title="Modificar inventario" (click)="editar(e)"><img src="img/bootstrap/editar.svg" alt="Editar"></button></td>
+ <td class="guia-accion">@if(e.estado===1){<button type="button" class="guia-icono" title="Dar de baja" (click)="cambiarEstado(e,false)"><img src="img/bootstrap/eliminar.svg" alt="Eliminar"></button>}</td>
+ <td class="guia-accion">@if(e.estado===0){<button type="button" class="guia-icono" title="Habilitar" (click)="cambiarEstado(e,true)"><img src="img/bootstrap/habilitar.svg" alt="Habilitar"></button>}</td></tr>}
+ @empty{<tr><td colspan="6" class="guia-vacio">Seleccione un texto para consultar sus ejemplares.</td></tr>}
+ </tbody></table></div>
+ <nav class="guia-paginador" aria-label="Páginas de ejemplares"><button type="button" (click)="irPagina(paginaActual-1)" [disabled]="paginaActual===1">&lt;&lt;</button>@for(n of paginasVisibles;track n){<button type="button" [class.actual]="paginaActual===n" (click)="irPagina(n)">{{n}}</button>}<button type="button" (click)="irPagina(paginaActual+1)" [disabled]="paginaActual===totalPaginas">&gt;&gt;</button></nav>
+ </div>
+</section>
+@if(modo){<div class="overlay-guia"><section class="modal-guia modal-ejemplar" role="dialog" aria-modal="true">
+ <header class="modal-guia-titulo">{{modo==='nuevo'?'Adicionar Nuevo Ejemplar ..':'Modificar Datos del Ejemplar ..'}}</header>
+ @if(modo==='editar'){<label class="guia-form-fila"><span>Dato Anterior:</span><input [value]="anterior" readonly aria-label="Número de inventario anterior"></label>}
+ <label class="guia-form-fila"><span>{{modo==='nuevo'?'Nro. Inventario:':'Nro. Inventario Nuevo:'}}</span><input type="number" min="1" [(ngModel)]="codigo" aria-label="Nuevo número de inventario"></label>
+ <div class="modal-guia-botones"><button type="button" (click)="guardar()">{{modo==='nuevo'?'Guardar':'Modificar'}}</button><button type="button" (click)="modo=null">Cancelar</button></div>
+</section></div>}
+
+@if(confirmacion){<app-modal-mensaje titulo="" [mensaje]="confirmacion" [confirmar]="true" (aceptarClick)="aceptarConfirmacion()" (cancelarClick)="cancelarConfirmacion()"/>}
+@if(mensaje && !confirmacion){<app-modal-mensaje [titulo]="error?'Atención':'Aviso'" [mensaje]="mensaje" (aceptarClick)="mensaje=''"/>}

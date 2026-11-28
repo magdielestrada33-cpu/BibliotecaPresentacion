@@ -1,0 +1,23 @@
+<nav class="conjunto-menus" aria-label="Menú del sistema">
+  @for (menu of menus; track menu.codm) {
+    <section class="grupo-menu">
+      <div class="cabecera-grupo">
+        <span class="icono-grupo" aria-hidden="true">{{ iconoMenu(menu.nombre) }}</span>
+        <span class="nombre-grupo">{{ menu.nombre }}</span>
+      </div>
+
+      <div class="opciones-grupo">
+        @for (proceso of menu.procesos; track proceso.codp) {
+          <button
+            type="button"
+            class="opcion"
+            [class.activa]="procesoActivo?.codp === proceso.codp"
+            (click)="seleccionar(proceso)">
+            <span class="icono-opcion" aria-hidden="true">{{ iconoProceso(proceso.nombre) }}</span>
+            <span>{{ proceso.enlace === "/catalogo" ? "Buscar Ejemplares" : proceso.nombre }}</span>
+          </button>
+        }
+      </div>
+    </section>
+  }
+</nav>

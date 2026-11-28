@@ -1,0 +1,338 @@
+<section class="gestion">
+
+  <div class="titulo-fila">
+    <h2>Gestión Usuarios :</h2>
+
+    <button class="nuevo-personal" type="button" (click)="nuevo()" title="Adicionar Nuevo Personal">
+      <img class="icono-nuevo" src="img/bootstrap/nuevo.svg" alt="Nuevo">
+      <span>Nuevo Personal</span>
+    </button>
+  </div>
+
+  <div class="filtros">
+    <label class="filtro-texto">
+      <span>Filtro:</span>
+      <input
+        type="text"
+        [(ngModel)]="filtro"
+        (keyup.enter)="aplicarFiltro()"
+        placeholder="Nombre y apellidos">
+    </label>
+
+    <label class="tipo-personal">
+      <span>Tipo Personal:</span>
+      <select [(ngModel)]="tipoFiltro" (change)="cambiarFiltros()">
+        <option value="T">Todos</option>
+        <option value="A">Administrativo</option>
+        <option value="P">Público</option>
+      </select>
+    </label>
+
+    <div class="estado-filtro">
+      <label>
+        <input type="radio" name="estadoFiltro" value="A" [(ngModel)]="estadoFiltro" (change)="cambiarFiltros()">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estadoFiltro" value="B" [(ngModel)]="estadoFiltro" (change)="cambiarFiltros()">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estadoFiltro" value="T" [(ngModel)]="estadoFiltro" (change)="cambiarFiltros()">
+        Todos
+      </label>
+    </div>
+  </div>
+
+  <div class="tabla-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Apellidos y Nombres</th>
+          <th>Estado</th>
+          <th class="accion-col">M</th>
+          <th class="accion-col">B</th>
+          <th class="accion-col">H</th>
+          <th class="accion-col">V</th>
+          <th class="accion-col">K</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (cargando) {
+          <tr><td colspan="8" class="vacio">Cargando...</td></tr>
+        } @else {
+          @for (persona of personasPagina; track persona.codper) {
+            <tr>
+              <td>
+                <img class="foto-lista" [src]="fotoUrl(persona)" alt="Foto">
+              </td>
+
+              <td class="nombre-persona">
+                {{ nombreCompleto(persona) }}
+                <small>
+                  {{ persona.tipoper === 'A' ? 'Administrativo' : 'Público' }}
+                </small>
+              </td>
+
+              <td class="estado-icono" [title]="persona.estado === 1 ? 'Activo' : 'Baja'">
+                <img class="icono-pdf estado-pdf" [src]="persona.estado === 1 ? 'img/bootstrap/activo.svg' : 'img/bootstrap/baja.svg'" alt="Estado">
+              </td>
+
+              <td class="accion-col">
+                <button class="icono-accion" type="button" (click)="editar(persona)" title="Modificar datos de la persona">
+                  <img class="icono-pdf" src="img/bootstrap/editar.svg" alt="Modificar">
+                </button>
+              </td>
+
+              <td class="accion-col">
+                @if (persona.estado === 1) {
+                  <button class="icono-accion" type="button" (click)="pedirAnular(persona)" title="Eliminar lógicamente">
+                    <img class="icono-pdf" src="img/bootstrap/eliminar.svg" alt="Eliminar">
+                  </button>
+                }
+              </td>
+
+              <td class="accion-col">
+                @if (persona.estado === 0) {
+                  <button class="icono-accion" type="button" (click)="pedirHabilitar(persona)" title="Habilitar persona">
+                    <img class="icono-pdf" src="img/bootstrap/habilitar.svg" alt="Habilitar">
+                  </button>
+                }
+              </td>
+
+              <td class="accion-col">
+                <button class="icono-accion" type="button" (click)="verDetalle(persona)" title="Visualizar o imprimir datos completos">
+                  <img class="icono-pdf" src="img/bootstrap/imprimir.svg" alt="Visualizar o imprimir">
+                </button>
+              </td>
+
+              <td class="accion-col">
+                <button
+                  class="icono-accion"
+                  type="button"
+                  (click)="abrirAcceso(persona)"
+                  [title]="persona.tieneAcceso ? 'Modificar datos de acceso' : 'Asignar datos de acceso'">
+                  <img class="icono-pdf" [src]="persona.tieneAcceso ? 'img/bootstrap/acceso-si.svg' : 'img/bootstrap/acceso-no.svg'" alt="Acceso">
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="8" class="vacio">No existen personas para los filtros seleccionados.</td></tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (personasFiltradas.length > 0) {
+    <nav class="paginador" aria-label="Paginación">
+      <button
+        type="button"
+        class="control-pagina"
+        (click)="paginaAnterior()"
+        [disabled]="paginaActual === 1"
+        aria-label="Página anterior">
+        &lt;&lt;
+      </button>
+
+      <div class="paginas-deslizantes">
+        @for (pagina of paginasVisibles; track pagina) {
+          <button
+            type="button"
+            class="numero-pagina"
+            [class.activa]="paginaActual === pagina"
+            (click)="irPagina(pagina)"
+            [attr.aria-current]="paginaActual === pagina ? 'page' : null">
+            {{ pagina }}
+          </button>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="control-pagina"
+        (click)="paginaSiguiente()"
+        [disabled]="paginaActual === totalPaginas"
+        aria-label="Página siguiente">
+        &gt;&gt;
+      </button>
+    </nav>
+  }
+
+</section>
+
+
+<!-- B-4.1 / B-4.2 -->
+@if (modoPersona) {
+  <div class="fondo-modal">
+    <section class="modal-persona" role="dialog" aria-modal="true">
+      <div class="cabecera-modal">
+        {{ modoPersona === 'nuevo' ? 'Adicionar Nueva Persona..' : 'Modificar Datos de la Persona..' }}
+      </div>
+
+      <div class="cuerpo-modal">
+        <div class="form-grid">
+          <label>
+            <span>Cédula:</span>
+            <input type="number" [(ngModel)]="formulario.ci">
+          </label>
+
+          <label>
+            <span>Nombre:</span>
+            <input type="text" maxlength="60" [(ngModel)]="formulario.nombre">
+          </label>
+
+          <label>
+            <span>Ap. Paterno:</span>
+            <input type="text" maxlength="40" [(ngModel)]="formulario.ap">
+          </label>
+
+          <label>
+            <span>Ap. Materno:</span>
+            <input type="text" maxlength="40" [(ngModel)]="formulario.am">
+          </label>
+
+          <div class="fila-genero">
+            <span>Género:</span>
+            <label><input type="radio" name="generoPersona" value="M" [(ngModel)]="formulario.genero"> Masculino</label>
+            <label><input type="radio" name="generoPersona" value="F" [(ngModel)]="formulario.genero"> Femenino</label>
+          </div>
+
+          <label>
+            <span>Tipo Personal:</span>
+            <select [(ngModel)]="formulario.tipoper">
+              <option value="A">Administrativo</option>
+              <option value="P">Público</option>
+            </select>
+          </label>
+
+          <div class="fila-foto">
+            <span>Foto:</span>
+            <label class="archivo-persona" aria-label="Seleccionar fotografía">
+              <input type="file" accept="image/png,image/jpeg,image/webp" (change)="seleccionarFoto($event)">
+              <span class="archivo-ruta">{{fotoArchivo?.name || ''}}</span>
+              <span class="archivo-browse">Browse</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="telefonos-box">
+          <div class="telefonos-titulo">Número Telefónico</div>
+
+          @for (telefono of formulario.telefonos; track $index; let i = $index) {
+            <div class="telefono-fila">
+              @if (i === 0) {
+                <button type="button" class="agregar-telefono" (click)="agregarTelefono()" title="Ingresar más teléfonos"><img class="icono-telefono" src="img/p3/telefono-mas.png" alt="Agregar teléfono"></button>
+              } @else {
+                <span class="espacio-icono"></span>
+              }
+
+              <input type="text" maxlength="20" [(ngModel)]="formulario.telefonos[i]" placeholder="Número telefónico">
+
+              @if (formulario.telefonos.length > 1) {
+                <button type="button" class="quitar-telefono" (click)="quitarTelefono(i)" title="Quitar teléfono">×</button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="botones-modal">
+          <button class="boton-azul" type="button" (click)="solicitarGuardarPersona()">
+            {{ modoPersona === 'nuevo' ? 'Guardar' : 'Modificar' }}
+          </button>
+          <button class="boton-azul" type="button" (click)="cancelarPersona()">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+}
+
+
+<!-- B-4.5 / B-4.6 -->
+@if (modoAcceso && personaAcceso) {
+  <div class="fondo-modal">
+    <section class="modal-acceso" role="dialog" aria-modal="true">
+      <div class="cabecera-modal">Modificar Datos de Acceso..</div>
+
+      <div class="cuerpo-modal acceso-cuerpo">
+        <div class="datos-persona-acceso">
+          [DATOS DE LA PERSONA..]<br>
+          <strong>{{ nombreCompleto(personaAcceso) }}</strong>
+        </div>
+
+        <label>
+          <span>Nombre del Usuario:</span>
+          <input
+            type="text"
+            maxlength="15"
+            [(ngModel)]="acceso.login"
+            [disabled]="modoAcceso === 'modificar'">
+        </label>
+
+        <label>
+          <span>Password:</span>
+          <input type="password" [(ngModel)]="acceso.password">
+        </label>
+
+        <label>
+          <span>Repetir Password:</span>
+          <input type="password" [(ngModel)]="acceso.repetirPassword">
+        </label>
+
+        <div class="botones-modal">
+          <button class="boton-azul" type="button" (click)="solicitarGuardarAcceso()">
+            {{ modoAcceso === 'asignar' ? 'Guardar' : 'Modificar' }}
+          </button>
+          <button class="boton-azul" type="button" (click)="cancelarAcceso()">Cancelar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+}
+
+
+<!-- Visualizar / imprimir datos completos -->
+@if (personaDetalle) {
+  <div class="fondo-modal">
+    <section class="modal-detalle" role="dialog" aria-modal="true">
+      <div class="cabecera-modal">Datos Completos de la Persona</div>
+      <div class="detalle-grid">
+        <img [src]="fotoUrl(personaDetalle)" alt="Foto" class="foto-detalle">
+        <div><b>Código:</b> {{ personaDetalle.codper }}</div>
+        <div><b>Cédula:</b> {{ personaDetalle.ci ?? 'No registrada' }}</div>
+        <div><b>Nombres y apellidos:</b> {{ nombreCompleto(personaDetalle) }}</div>
+        <div><b>Género:</b> {{ personaDetalle.genero === 'M' ? 'Masculino' : 'Femenino' }}</div>
+        <div><b>Tipo:</b> {{ personaDetalle.tipoper === 'A' ? 'Administrativo' : 'Público' }}</div>
+        <div><b>Estado:</b> {{ personaDetalle.estado === 1 ? 'Activo' : 'Baja' }}</div>
+        <div><b>Teléfonos:</b> {{ personaDetalle.telefonos.length ? personaDetalle.telefonos.join(', ') : 'Sin teléfonos' }}</div>
+        <div><b>Usuario:</b> {{ personaDetalle.login ?? 'Sin datos de acceso' }}</div>
+      </div>
+      <div class="botones-modal">
+        <button class="boton-azul" type="button" (click)="imprimirDetalle()">Imprimir</button>
+        <button class="boton-azul" type="button" (click)="cerrarDetalle()">Cerrar</button>
+      </div>
+    </section>
+  </div>
+}
+
+
+<!-- B-5 Ventana de diálogo general -->
+@if (confirmacionAccion) {
+  <app-modal-mensaje
+    [titulo]="confirmacionTitulo"
+    [mensaje]="confirmacionMensaje"
+    [confirmar]="true"
+    (aceptarClick)="confirmar()"
+    (cancelarClick)="cancelarConfirmacion()">
+  </app-modal-mensaje>
+}
+
+@if (modalMensaje) {
+  <app-modal-mensaje
+    [titulo]="modalTitulo"
+    [mensaje]="modalMensaje"
+    (aceptarClick)="cerrarMensaje()">
+  </app-modal-mensaje>
+}

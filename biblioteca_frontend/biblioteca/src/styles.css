@@ -1,0 +1,371 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+
+button,
+input,
+select {
+  font-family: Arial, Helvetica, sans-serif;
+}
+/* Presentación web del Sistema de Control e Inventario Bibliotecario.
+   Distribución basada en las pantallas B-4 a B-20 del PDF UAJMS 2026.
+   Solo estilos: no altera servicios ni reglas de negocio. */
+
+/* Las pantallas de mantenimiento originales conservan sus clases/funciones. */
+.gestion-catalogo {
+  min-width: 0 !important;
+  max-width: 1140px;
+  margin: 24px auto !important;
+  padding: 22px 24px 28px !important;
+  background: #f1f1f1;
+  border: 1px solid #c6c5c2;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 4px #f6f6f6;
+  font-size: 13px;
+}
+.gestion-catalogo .encabezado-gestion { align-items: start !important; margin: 0 0 10px !important; min-height: 53px; }
+.gestion-catalogo .titulo-bloque h2 { font-size: 17px !important; font-weight: 500 !important; margin: 0 !important; letter-spacing: 0 !important; color: #202832; }
+.gestion-catalogo .boton-nuevo { padding: 0 !important; font-size: 12px !important; gap: 3px !important; white-space: nowrap; }
+.gestion-catalogo .boton-nuevo img { width: 36px !important; height: 36px !important; }
+.gestion-catalogo .filtros { grid-template-columns: minmax(160px,1fr) auto !important; gap: 20px !important; margin: 0 0 8px !important; align-items: end !important; }
+.gestion-catalogo .filtro-texto { max-width: 330px !important; font-size: 12px !important; gap: 3px !important; }
+.gestion-catalogo .filtro-texto input { height: 29px !important; padding: 3px 8px !important; background: #fff !important; font-size: 13px !important; }
+.gestion-catalogo .estado-filtro { min-height: 29px !important; gap: 13px !important; justify-content: end !important; font-size: 12px !important; }
+.gestion-catalogo .tabla-wrap { border: 1px solid #bdbec1 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 135px; }
+.gestion-catalogo table { min-width: 560px !important; }
+.gestion-catalogo th,.gestion-catalogo td { padding: 5px 8px !important; height: 35px !important; font-size: 12px !important; border: 1px solid #e1e1e1 !important; }
+.gestion-catalogo th { background: #f6f7f8 !important; font-weight: 500 !important; text-align: center !important; }
+.gestion-catalogo .col-estado { width: 74px !important; }
+.gestion-catalogo .col-accion { width: 47px !important; }
+.gestion-catalogo .accion { width: 32px !important; height: 29px !important; padding: 3px !important; }
+.gestion-catalogo .accion img { width: 22px !important; height: 22px !important; }
+.gestion-catalogo .estado-img { width: 23px !important; height: 23px !important; }
+.gestion-catalogo .paginador { margin: 12px 0 0 !important; min-height: 28px !important; gap: 4px !important; }
+.gestion-catalogo .paginador button { font-size: 12px !important; min-width: 25px !important; height: 25px !important; padding: 3px !important; }
+.gestion-catalogo .paginas-deslizantes { min-width: auto !important; }
+.gestion-catalogo .paginador button.activa { background: #dce9f8 !important; border-color: #a9c6e7 !important; }
+
+/* Pantallas con tablas/detalles (B-10 a B-20) */
+.panel-guia {
+  max-width: 1160px; min-width: 0;
+  margin: 22px auto 36px; padding: 12px 22px 22px;
+  border: 1px solid #c6c5c2; border-radius: 5px;
+  box-shadow: inset 0 0 0 4px #f7f7f7;
+  background: #f0f0f0; color: #23313b;
+  font: 13px Arial, Helvetica, sans-serif;
+}
+.panel-guia .guia-encabezado { display: flex; align-items: start; justify-content: space-between; min-height: 58px; gap: 16px; }
+.panel-guia h2 { margin: 0; padding-top: 3px; font-size: 17px; font-weight: 500; }
+.panel-guia h3 { margin: 0 0 6px; font-size: 14px; text-align: center; font-weight: 700; letter-spacing: .12em; }
+.panel-guia .guia-nuevo { border: 0; background: transparent; display: grid; justify-items: center; gap: 2px; padding: 0; cursor: pointer; font-size: 12px; color: inherit; }
+.panel-guia .guia-nuevo img { width: 32px; height: 32px; }
+.panel-guia .guia-nuevo:disabled { opacity: .5; cursor: not-allowed; }
+.panel-guia .guia-filtros { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin-bottom: 7px; }
+.panel-guia .guia-filtros .guia-campo { flex: 1 1 128px; max-width: 220px; }
+.panel-guia .guia-filtros .guia-campo.ancho { flex: 2 1 210px; max-width: 320px; }
+.panel-guia .guia-campo { display: grid; gap: 3px; font-size: 12px; }
+.panel-guia input:not([type=radio]):not([type=checkbox]), .panel-guia select, .panel-guia textarea,
+.modal-guia input:not([type=radio]):not([type=checkbox]), .modal-guia select, .modal-guia textarea {
+  font: 13px Arial,Helvetica,sans-serif; color: #243346;
+  width: 100%; height: 30px; min-width: 0;
+  padding: 4px 7px; background: white; border: 1px solid #b6bdc5; border-radius: 2px;
+}
+.panel-guia textarea, .modal-guia textarea { height: auto; min-height: 70px; resize: vertical; }
+.panel-guia input:focus-visible, .panel-guia select:focus-visible, .modal-guia input:focus-visible { outline: 2px solid #5c98c3; outline-offset: 1px; }
+.panel-guia .guia-estados { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-left: auto; padding-bottom: 5px; }
+.panel-guia .guia-estados label { display: flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12px; cursor: pointer; }
+.panel-guia input[type=radio], .panel-guia input[type=checkbox], .modal-guia input[type=checkbox] { accent-color: #2372ad; cursor: pointer; }
+.panel-guia .guia-buscar { border: 1px solid #aabcc9; background: #f6fbff; color: #225781; height: 29px; padding: 4px 8px; cursor: pointer; }
+.panel-guia .guia-buscar img { width: 15px; height: 15px; vertical-align: middle; }
+.panel-guia .guia-tabla-wrap { background: white; border: 1px solid #bfc2c8; width: 100%; overflow-x: auto; min-height: 115px; }
+.panel-guia .guia-tabla { border-collapse: collapse; width: 100%; background: white; color: #2b3440; }
+.panel-guia .guia-tabla th, .panel-guia .guia-tabla td { border: 1px solid #e1e3e7; padding: 5px 7px; font-size: 12px; height: 31px; vertical-align: middle; }
+.panel-guia .guia-tabla th { text-align: center; background: #f8f8f9; font-weight: 500; color: #2b3b4c; }
+.panel-guia .guia-tabla tbody tr:hover { background: #f0f7fc; }
+.panel-guia .guia-tabla tbody tr.guia-seleccionada { background: #e9f4ff; }
+.panel-guia .guia-tabla .guia-accion { width: 43px; text-align: center; padding: 3px; }
+.panel-guia .guia-tabla .guia-estado { width: 60px; text-align: center; }
+.panel-guia .guia-tabla .guia-estado img { width: 20px; height: 20px; vertical-align: middle; }
+.panel-guia .guia-icono { display: inline-grid; place-items: center; width: 28px; height: 26px; margin: auto; cursor: pointer; border: 0; border-radius: 3px; background: transparent; }
+.panel-guia .guia-icono:hover { background: #e0effb; }
+.panel-guia .guia-icono:disabled { opacity: .3; cursor: default; }
+.panel-guia .guia-icono img { width: 21px; height: 21px; object-fit: contain; }
+.panel-guia .guia-tabla .guia-vacio { color: #78818a; text-align: center; font-style: italic; height: 65px; }
+.panel-guia .guia-paginador { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 10px auto 8px; }
+.panel-guia .guia-paginador button { border: 1px solid transparent; background: transparent; font-size: 12px; padding: 4px 7px; color: #17384d; cursor: pointer; min-width: 25px; }
+.panel-guia .guia-paginador button:hover:not(:disabled) { border-color: #bacede; background: #fff; }
+.panel-guia .guia-paginador button.actual { background: #d8e8f7; border-color: #9fbcd4; font-weight: 700; }
+.panel-guia .guia-paginador button:disabled { color: #9b9b9b; cursor: default; }
+.panel-guia .guia-detalle { margin: 12px auto 6px; max-width: 720px; }
+.panel-guia .guia-detalle .guia-tabla-wrap { min-height: 95px; }
+.panel-guia .guia-detalle .guia-filtros { justify-content: center; }
+.panel-guia .guia-estado-mensaje { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 8px 0; border: 1px solid #a5cbb9; background: #ecfff1; padding: 7px 10px; }
+.panel-guia .guia-estado-mensaje.error { border-color: #de9898; background: #fff0f0; }
+.panel-guia .guia-estado-mensaje button { border: 1px solid #bac5ce; background: white; cursor: pointer; }
+.panel-guia .guia-boton { background: linear-gradient(#4c9fe5,#1761b2); border: 1px solid #3579ba; border-radius: 3px; color: white; padding: 6px 14px; cursor: pointer; font-size: 12px; }
+.panel-guia .guia-boton:disabled { opacity: .5; cursor: not-allowed; }
+.panel-guia .guia-centro { text-align: center; margin-top: 12px; }
+.panel-guia .guia-fila-resumen { margin: 10px 0; font-size: 12px; }
+.panel-guia .guia-listas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.panel-guia .guia-listas > div { min-width: 0; }
+.panel-guia .guia-listas h3 { margin: 0 0 10px; letter-spacing: .02em; }
+.panel-guia .guia-listas .guia-tabla-wrap { min-height: 260px; }
+.panel-guia .guia-listas .guia-tabla tbody td { height: 33px; }
+.panel-guia .guia-busqueda-form { width: min(480px,100%); border: 1px solid #d0d0d0; background: #e9e9e9; padding: 12px 16px; margin-bottom: 14px; display: grid; gap: 7px; }
+.panel-guia .guia-busqueda-form .guia-campo { width: 100%; }
+.panel-guia .guia-resultados { border: 1px solid #c5c5c5; background: #f5f5f5; padding: 12px; }
+.panel-guia .guia-resultados h3 { text-align: left; letter-spacing: 0; }
+.panel-guia .guia-visor-pdf { background: white; border: 1px solid #c7c7c7; padding: 12px; margin: 16px auto; }
+.panel-guia .guia-visor-pdf iframe { height: min(65vh,620px); width: 100%; border: 1px solid #9b9b9b; background: #ececec; }
+
+/* Los formularios de las pantallas B-10, B-11 y B-12 aparecen como cuadros de diálogo. */
+.overlay-guia { position: fixed; inset: 0; background: rgba(20,34,49,.38); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 15px; }
+.modal-guia { background: #f2f2f2; border: 1px solid #8c949c; box-shadow: 0 14px 48px #1e293b55; border-radius: 12px; width: min(780px,95vw); max-height: 92vh; overflow: auto; padding: 0 18px 16px; font-size: 13px; }
+.modal-guia .modal-guia-titulo { background: #e8eaed; margin: 0 -18px 16px; padding: 10px 17px; border-bottom: 1px solid #a1a6b0; font-weight: 600; border-radius: 12px 12px 0 0; }
+.modal-guia .modal-guia-campos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 15px; }
+.modal-guia .modal-guia-campos label { display: grid; gap: 5px; }
+.modal-guia .modal-guia-campos .completo { grid-column: 1/-1; }
+.modal-guia .modal-guia-selecciones { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 140px; overflow: auto; border: 1px solid #cbd1da; background: white; padding: 8px; }
+.modal-guia .modal-guia-selecciones label { display: flex; align-items: center; gap: 5px; }
+.modal-guia .modal-guia-selecciones input { width: auto; }
+.modal-guia .modal-guia-botones { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
+.modal-guia .modal-guia-botones button { border: 1px solid #2f72aa; border-radius: 4px; background: linear-gradient(#5ba7ec,#1d65b2); color: white; padding: 6px 19px; cursor: pointer; }
+.modal-guia .modal-guia-botones button:disabled { opacity: .5; }
+.modal-guia h3 { font-size: 13px; margin: 5px 0 8px; }
+.modal-guia .modal-guia-info { background: white; border: 1px solid #bfc9d0; padding: 8px; margin: 7px 0; }
+
+@media (max-width: 850px) {
+  .gestion-catalogo, .panel-guia { margin: 12px !important; padding: 12px !important; }
+  .gestion-catalogo .filtros { grid-template-columns: 1fr !important; }
+  .gestion-catalogo .estado-filtro { justify-content: start !important; }
+  .panel-guia .guia-estados { margin-left: 0; }
+  .panel-guia .guia-listas { grid-template-columns: 1fr; }
+  .modal-guia .modal-guia-campos { grid-template-columns: 1fr; }
+}
+
+/* B-4: distribución de personas coherente con el resto de pantallas PDF. */
+app-gestion-usuarios .gestion {
+  min-width: 0 !important; max-width: 1160px; margin: 22px auto 36px !important;
+  padding: 18px 24px 26px !important; background: #f0f0f0;
+  border: 1px solid #c6c5c2; border-radius: 5px; box-shadow: inset 0 0 0 4px #f7f7f7;
+}
+app-gestion-usuarios .titulo-fila { margin-bottom: 10px !important; min-height: 48px; }
+app-gestion-usuarios .titulo-fila h2 { font-size: 17px !important; font-weight: 500 !important; }
+app-gestion-usuarios .nuevo-personal { font-size: 12px !important; }
+app-gestion-usuarios .icono-nuevo { width: 35px !important; height: 35px !important; }
+app-gestion-usuarios .filtros { grid-template-columns: minmax(130px,2fr) minmax(130px,1fr) auto !important; gap: 14px !important; margin-bottom: 8px !important; }
+app-gestion-usuarios .filtros label { font-size: 12px !important; }
+app-gestion-usuarios .filtro-texto, app-gestion-usuarios .tipo-personal { gap: 3px !important; }
+app-gestion-usuarios .filtros input[type=text],app-gestion-usuarios .filtros select { height: 29px !important; padding: 3px 7px !important; font-size: 12px !important; }
+app-gestion-usuarios .estado-filtro { min-height: 29px !important; gap: 11px !important; }
+app-gestion-usuarios .tabla-wrap { min-height: 135px; border: 1px solid #bfc3c7 !important; }
+app-gestion-usuarios table { min-width: 620px !important; }
+app-gestion-usuarios th,app-gestion-usuarios td { font-size: 12px !important; padding: 4px 6px !important; height: 32px !important; border: 1px solid #e2e4e6 !important; }
+app-gestion-usuarios th { text-align: center !important; font-weight: 500 !important; }
+app-gestion-usuarios .accion-col { width: 44px !important; }
+app-gestion-usuarios .foto-lista { width: 31px !important; height: 31px !important; }
+app-gestion-usuarios .nombre-persona small { font-size: 10px !important; }
+app-gestion-usuarios .icono-pdf { width: 22px !important; height: 22px !important; }
+app-gestion-usuarios .icono-accion { width: 31px !important; height: 28px !important; padding: 3px !important; }
+app-gestion-usuarios .paginador { margin-top: 12px !important; }
+app-gestion-usuarios .paginador button { height: 26px !important; min-width: 25px !important; font-size: 12px !important; }
+
+/* Las hojas propias de los componentes antiguos utilizan h2 y h3 genéricos. */
+.panel-guia h2 { font-size: 17px !important; font-weight: 500 !important; color: #23313b !important; padding-top: 3px !important; margin: 0 !important; }
+.panel-guia h3 { font-size: 14px !important; margin: 0 0 7px !important; color: #23313b !important; }
+@media (max-width: 850px) {
+  app-gestion-usuarios .gestion { margin: 12px !important; padding: 12px !important; }
+  app-gestion-usuarios .filtros { grid-template-columns: 1fr !important; }
+  app-gestion-usuarios .estado-filtro { justify-content: start !important; }
+}
+
+/* Detalle tabulado dentro de B-12.1 (diálogo de préstamo). */
+.modal-guia .guia-tabla-wrap { margin-top: 9px; border: 1px solid #bfc2c8; background: white; overflow-x: auto; }
+.modal-guia .guia-tabla { width: 100%; border-collapse: collapse; }
+.modal-guia .guia-tabla th,.modal-guia .guia-tabla td { font-size: 12px; padding: 5px 8px; border: 1px solid #e1e3e7; text-align: left; }
+.modal-guia .guia-tabla th { text-align: center; font-weight: 500; background: #f8f8f9; }
+.modal-guia .guia-icono { border: 0; background: none; cursor: pointer; padding: 3px 5px; }
+.modal-guia .guia-icono img { width: 20px; height: 20px; vertical-align: middle; }
+.modal-guia .guia-boton { border: 1px solid #3579ba; background: linear-gradient(#4c9fe5,#1761b2); color: white; border-radius: 3px; cursor: pointer; font-size: 12px; padding: 6px 12px; }
+
+/* AJUSTES GUIA B-4/B-10 A B-19 - Layout compacto del PDF. */
+.overlay-guia { z-index:125; }
+.modal-guia { width:min(565px,calc(100vw - 26px)); max-height:88vh;
+  border:1px solid #5a5a5a; border-radius:15px; background:#efefef;
+  padding:0 15px 15px; box-shadow:0 10px 24px #0004; }
+.modal-guia .modal-guia-titulo { margin:0 -15px 12px; padding:5px 12px; font-size:12px;
+  font-weight:500; border-bottom:1px solid #888; border-radius:15px 15px 0 0;
+  background:#e5e5e5; }
+.modal-guia .modal-guia-campos { gap:7px 12px; }
+.modal-guia .modal-guia-botones { margin-top:13px; gap:42px; }
+.modal-guia .modal-guia-botones button { font-size:12px; padding:5px 18px; min-width:90px; }
+.modal-guia .guia-form-fila { display:grid; grid-template-columns:132px minmax(0,1fr);
+  align-items:center; gap:10px; margin:6px 0; font-size:12px; }
+.modal-guia .guia-form-fila input:not([type=radio]):not([type=checkbox]),
+.modal-guia .guia-form-fila select,.modal-guia .guia-form-fila textarea { width:100%; min-width:0; height:30px; }
+.modal-guia .guia-form-fila textarea { min-height:54px; height:auto; }
+.modal-guia .guia-form-fila .form-control-medio { width:min(220px,100%)!important; }
+.modal-guia .guia-form-fila .grupo-radio { display:flex; flex-wrap:wrap; gap:14px; }
+.modal-guia .guia-form-fila .grupo-radio label { display:flex; gap:4px; align-items:center; }
+.modal-guia .guia-form-fila .grupo-radio input { width:auto; }
+.modal-guia .guia-form-fila .documento-corto { border:1px solid #6f7479; border-radius:11px;
+  padding:7px 10px; background:#f5f5f5; }
+.modal-guia .guia-form-fila input[type=file] { height:auto!important; font-size:11px; max-width:260px; }
+.modal-guia .detalle-autores { width:min(340px,100%); margin:8px auto 4px; }
+.modal-guia .detalle-autores h3 { text-align:center; margin:2px 0; }
+.modal-guia .detalle-autores .guia-tabla-wrap { min-height:48px; }
+.modal-guia .detalle-autores .guia-tabla th,.modal-guia .detalle-autores .guia-tabla td { padding:3px 5px; }
+.modal-guia .tipo-etiquetas { display:flex; flex-wrap:wrap; gap:5px; margin:5px 0; }
+.modal-guia .tipo-etiquetas .tipo-chip { display:inline-flex; align-items:center; gap:5px;
+  background:#fafafa; border:1px solid #bfc4c8; border-radius:5px; padding:3px 6px; }
+.modal-guia .tipo-etiquetas button { cursor:pointer; border:0; background:transparent; color:#b02d2d; }
+.modal-guia .guia-boton-icono { border:0; background:transparent; padding:2px; cursor:pointer; }
+.modal-guia .guia-boton-icono img { width:19px; height:19px; vertical-align:middle; }
+.panel-guia .fecha-manual { flex:0 0 110px!important; max-width:135px!important; }
+.panel-guia .fecha-manual input { letter-spacing:1px; text-align:center; font-variant-numeric:tabular-nums; }
+.panel-guia .guia-listas { align-items:stretch; }
+.panel-guia .guia-listas > .asig-columna { min-width:0; display:flex; flex-direction:column; }
+.panel-guia .guia-listas .asig-controles { min-height:92px; display:flex; flex-direction:column; }
+.panel-guia .guia-listas .asig-controles h3 { min-height:18px; }
+.panel-guia .guia-listas .asig-controles .guia-campo { margin-bottom:5px; }
+.panel-guia .guia-listas .guia-estados { justify-content:flex-end; margin:0;
+  min-height:22px; padding:0; }
+.panel-guia .guia-listas .guia-tabla-wrap { height:285px; min-height:285px; flex-shrink:0; overflow:auto; }
+.panel-guia .guia-listas .guia-paginador { margin-top:8px; }
+.panel-guia .guia-listas .asig-reserva { min-height:22px; }
+.panel-guia .guia-detalle { max-width:520px; margin:12px auto 8px; }
+.panel-guia .guia-tabla th,.panel-guia .guia-tabla td { font-size:12px; }
+@media(max-width:850px) { .panel-guia .guia-listas .guia-tabla-wrap { height:245px; min-height:245px; } }
+
+/* AJUSTE FINAL DE LEGIBILIDAD - B-4 a B-20. Mantener completos textos, fechas y opciones. */
+.panel-guia input:not([type=radio]):not([type=checkbox]):not([type=file]),
+.panel-guia select,
+.modal-guia input:not([type=radio]):not([type=checkbox]):not([type=file]),
+.modal-guia select,
+.gestion-catalogo input:not([type=radio]):not([type=checkbox]):not([type=file]),
+.gestion-catalogo select {
+  min-height: 35px;
+  height: auto;
+  line-height: 1.4;
+  padding: 6px 9px;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+}
+.panel-guia textarea, .modal-guia textarea {
+  line-height: 1.45;
+  padding: 7px 9px;
+  min-height: 72px;
+  height: auto;
+  overflow-y: auto;
+}
+.modal-guia .guia-form-fila input:not([type=radio]):not([type=checkbox]):not([type=file]),
+.modal-guia .guia-form-fila select {
+  min-height: 35px;
+  height: 35px;
+  padding: 5px 8px;
+  line-height: 1.4;
+}
+.modal-guia .guia-form-fila textarea { min-height: 72px; height: auto; }
+.modal-guia .guia-form-fila input[type=date] {
+  padding-inline: 8px 5px;
+  font-variant-numeric: tabular-nums;
+}
+.modal-guia .guia-form-fila > span, .modal-guia .guia-form-fila > label {
+  line-height: 1.4;
+  overflow-wrap: normal;
+}
+.panel-guia .guia-tabla td, .panel-guia .guia-tabla th,
+.gestion-catalogo table td, .gestion-catalogo table th {
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+/* B-20: bloque de búsqueda centrado, resultados proporcionados como en el PDF. */
+.panel-guia.catalogo-digital {
+  width: min(840px, calc(100% - 28px));
+  max-width: 840px;
+  min-width: 0;
+  margin: 18px auto 30px !important;
+  padding: 14px 20px 20px;
+}
+.catalogo-digital .guia-busqueda-form {
+  width: min(470px, 100%);
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 14px 18px;
+  gap: 7px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.catalogo-digital .guia-busqueda-form h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  padding: 0;
+  line-height: 1.4;
+}
+.catalogo-digital .guia-busqueda-form .guia-campo {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 1.35;
+}
+.catalogo-digital .guia-busqueda-form input,
+.catalogo-digital .guia-busqueda-form select {
+  width: 100%;
+}
+.catalogo-digital .guia-resultados {
+  width: 100%;
+  margin-inline: auto;
+  min-width: 0;
+}
+.catalogo-digital .guia-tabla td { line-height: 1.5; }
+.catalogo-digital .catalogo-titulo-enlace {
+  font: inherit;
+  color: #185a8b;
+  font-weight: 700;
+  border: none;
+  background: none;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: normal;
+}
+.catalogo-digital .catalogo-titulo-enlace:hover { color: #0b426b; }
+.catalogo-digital .catalogo-titulo-enlace:focus-visible {
+  outline: 2px solid #2a75af;
+  outline-offset: 2px;
+}
+.catalogo-digital .guia-visor-pdf {
+  width: 100%;
+  max-width: 100%;
+  margin: 14px auto 0;
+}
+.catalogo-digital .guia-visor-pdf iframe { display: block; width: 100%; min-height: 420px; }
+@media (max-width: 600px) {
+  .panel-guia.catalogo-digital { width: calc(100% - 16px); padding: 12px 9px; }
+  .catalogo-digital .guia-busqueda-form { padding: 10px; }
+  .catalogo-digital .guia-resultados { padding: 9px 5px; }
+}

@@ -1,0 +1,5 @@
+@import '../gestion-textos/gestion-textos.css';
+
+.modal-ejemplar { width:min(410px,95vw); }
+.modal-ejemplar .guia-form-fila { grid-template-columns:148px minmax(0,1fr); }
+.modal-ejemplar input[readonly] { background:#f7f7f7; color:#656565; }

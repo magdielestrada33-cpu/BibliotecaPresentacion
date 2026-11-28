@@ -1,0 +1,145 @@
+.ventana-modificar-foto {
+  width: min(620px, calc(100vw - var(--menu-width) - 32px));
+  max-height: calc(100dvh - var(--header-height) - 32px);
+
+  position: relative;
+  overflow: auto;
+
+  border: 1px solid #777;
+  border-radius: 18px;
+  background: #eeeeee;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Titulo --- */
+
+.titulo {
+  min-height: 66px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 14px 24px;
+  border-bottom: 1px solid #777;
+
+  font-size: clamp(18px, 1.4vw, 24px);
+}
+
+/* --- Contenido --- */
+
+.contenido {
+  padding: clamp(42px, 7vh, 70px) 24px 0;
+}
+
+.fila-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fila-foto > label:first-child {
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+
+.nombre-archivo {
+  width: clamp(145px, 14vw, 205px);
+  height: 43px;
+
+  padding: 4px 8px;
+  overflow: hidden;
+
+  border: 1px solid #bbb;
+  background: #ffffff;
+
+  font-size: 14px;
+}
+
+.boton-browse {
+  width: 112px;
+  height: 41px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #777;
+  border-radius: 18px;
+  background: linear-gradient(#ffffff, #d9d9d9);
+
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.boton-browse input {
+  display: none;
+}
+
+/* --- Botones --- */
+
+.botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: clamp(24px, 6vw, 90px);
+  margin: 56px 24px 26px;
+}
+
+.boton {
+  width: 138px;
+  height: 44px;
+
+  border: 1px solid #7591c2;
+  border-radius: 6px;
+  background: linear-gradient(#78a9f3, #3973d8);
+
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.error {
+  padding: 12px 20px 0;
+  text-align: center;
+  color: #a40000;
+  font-size: 14px;
+}
+
+@media (max-width: 420px) {
+  .ventana-modificar-foto {
+    width: calc(100vw - 16px);
+  }
+
+  .titulo {
+    min-height: 54px;
+    padding: 10px 16px;
+    font-size: 17px;
+  }
+
+  .contenido {
+    padding: 24px 14px 0;
+  }
+
+  .fila-foto {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nombre-archivo,
+  .boton-browse {
+    width: 100%;
+  }
+
+  .botones {
+    gap: 10px;
+    margin: 26px 12px 18px;
+  }
+
+  .boton {
+    width: min(135px, 42vw);
+  }
+}

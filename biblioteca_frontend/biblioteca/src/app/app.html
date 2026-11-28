@@ -1,0 +1,100 @@
+<div
+  class="sitio"
+  [class.menu-cerrado]="!menuAbierto">
+
+  <app-header
+    [usuario]="usuario"
+    (menuClick)="alternarMenu()"
+    (inicioClick)="irInicio()"
+    (usuarioClick)="alternarConexion()"
+    (rolSeleccionado)="seleccionarRol($event)">
+  </app-header>
+
+  @if (mostrarConexion) {
+    <app-conexion
+      [usuario]="usuario"
+      (conectarClick)="abrirAutenticacion()"
+      (desconectarClick)="desconectar()"
+      (cambiarFotoClick)="abrirModificarFoto()">
+    </app-conexion>
+  }
+
+  @if (mostrarAutenticacion) {
+    <app-autenticacion
+      (autenticado)="autenticacionCorrecta($event)"
+      (cancelarClick)="cancelarAutenticacion()">
+    </app-autenticacion>
+  }
+
+  @if (mostrarModificarFoto && usuario) {
+    <app-modificar-foto
+      [login]="usuario.login"
+      (fotoModificada)="actualizarFoto($event)"
+      (cancelarClick)="cancelarModificarFoto()">
+    </app-modificar-foto>
+  }
+
+  <div class="cuerpo">
+    <app-menu-principal [expandido]="usuario !== null && rolActual !== null">
+      @if (usuario && rolActual) {
+        <app-conjunto-menus
+          [menus]="menus"
+          [procesoActivo]="procesoActual"
+          (procesoSeleccionado)="seleccionarProceso($event)">
+        </app-conjunto-menus>
+      }
+    </app-menu-principal>
+
+    <app-area-contenidos>
+      @if (vistaInicio) {
+        <app-portada (consultarCatalogo)="abrirCatalogo()" (iniciarSesion)="abrirAutenticacion()"></app-portada>
+        <!-- B-20, página 60: búsqueda digital accesible desde la presentación inicial. -->
+        <section class="catalogo-en-inicio" aria-label="B-20 Búsqueda de ejemplares digitales">
+          <app-busqueda-catalogo></app-busqueda-catalogo>
+        </section>
+      } @else if (vistaUsuarios) {
+        <app-gestion-usuarios></app-gestion-usuarios>
+      } @else if (vistaAreas) {
+        <app-gestion-areas></app-gestion-areas>
+      } @else if (vistaEditoriales) {
+        <app-gestion-editoriales></app-gestion-editoriales>
+      } @else if (vistaTipos) {
+        <app-gestion-tipos></app-gestion-tipos>
+      } @else if (vistaAutores) {
+        <app-gestion-autores></app-gestion-autores>
+      } @else if (vistaTextos) {
+        <app-gestion-textos></app-gestion-textos>
+      } @else if (vistaEjemplares) {
+        <app-gestion-ejemplares></app-gestion-ejemplares>
+      } @else if (vistaPrestamos) {
+        <app-gestion-prestamos></app-gestion-prestamos>
+      } @else if (vistaDevoluciones) {
+        <app-gestion-devoluciones></app-gestion-devoluciones>
+      } @else if (vistaAnularDevoluciones) {
+        <app-gestion-devoluciones [modoAnulacion]="true"></app-gestion-devoluciones>
+      } @else if (vistaRoles) {
+        <app-gestion-configuracion tipo="roles"></app-gestion-configuracion>
+      } @else if (vistaMenus) {
+        <app-gestion-configuracion tipo="menus"></app-gestion-configuracion>
+      } @else if (vistaAsignarProcesos) {
+        <app-asignaciones tipo="mepro"></app-asignaciones>
+      } @else if (vistaAsignarMenus) {
+        <app-asignaciones tipo="rolme"></app-asignaciones>
+      } @else if (vistaAsignarRoles) {
+        <app-asignaciones tipo="rolusu"></app-asignaciones>
+      } @else if (vistaCatalogo) {
+        <app-busqueda-catalogo></app-busqueda-catalogo>
+      } @else if (vistaProcesoGenerico) {
+        <section class="vista-proceso">
+          <div class="tarjeta-proceso">
+            <div class="marca-proceso" aria-hidden="true">▦</div>
+            <h1>{{ tituloProcesoActual }}</h1>
+            <div class="linea-proceso"></div>
+            <p>Este módulo no tiene una pantalla asignada en el PDF del proyecto.</p>
+          </div>
+        </section>
+      }
+    </app-area-contenidos>
+  </div>
+
+</div>

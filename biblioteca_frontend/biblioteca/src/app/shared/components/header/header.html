@@ -1,0 +1,54 @@
+<header class="encabezado">
+  <div class="barra-opciones">
+
+    <div class="marca-biblioteca">
+      <button
+        class="menu-toggle"
+        type="button"
+        (click)="abrirMenu()"
+        aria-label="Abrir o cerrar menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <button type="button" class="logo-inicio" (click)="volverInicio()" aria-label="Volver a la portada de la biblioteca">
+        <img class="logo-biblioteca" src="/img/logo-biblioteca.jpg" alt="Logo de la biblioteca">
+      </button>
+    </div>
+
+    <div class="opciones-superiores">
+      <div class="fecha-centro">
+        <span class="fecha-literal">{{ fechaLiteral }}</span>
+      </div>
+
+      <div class="zona-usuario">
+        <select
+          class="roles"
+          [disabled]="!usuario"
+          (change)="seleccionarRol($event)">
+          <option value="">Roles</option>
+
+          @if (usuario) {
+            @for (rol of usuario.roles; track rol.codr) {
+              <option [value]="rol.codr">
+                {{ rol.nombre }}
+              </option>
+            }
+          }
+        </select>
+
+        <button
+          class="usuario-icono"
+          type="button"
+          (click)="abrirUsuario()"
+          aria-label="Opciones del usuario">
+          <img
+            src="/img/icono-usuario.png"
+            alt="Usuario">
+        </button>
+      </div>
+    </div>
+
+  </div>
+</header>

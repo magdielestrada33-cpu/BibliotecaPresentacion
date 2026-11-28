@@ -1,0 +1,9 @@
+@import '../gestion-textos/gestion-textos.css';
+
+/* Igualar columnas y paginación B-17, B-18 y B-19 */
+.asig-columna { display:flex; flex-direction:column; }
+.asig-controles { display:flex; flex-direction:column; min-height:102px; }
+.asig-controles h3 { margin:0 0 8px; }
+.asig-controles .guia-campo input { height:29px; }
+.asig-controles .guia-estados { margin-top:auto!important; padding:0 0 2px!important; }
+.asig-controles .asig-reserva { flex:1; min-height:24px; }

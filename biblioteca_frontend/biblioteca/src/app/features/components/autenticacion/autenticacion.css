@@ -1,0 +1,146 @@
+.ventana-autenticacion {
+  width: min(620px, calc(100vw - var(--menu-width) - 32px));
+  max-height: calc(100dvh - var(--header-height) - 32px);
+
+  position: relative;
+  overflow: auto;
+
+  border: 1px solid #777;
+  border-radius: 18px;
+  background: #eeeeee;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Titulo --- */
+
+.titulo {
+  min-height: 66px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 14px 24px;
+  border-bottom: 1px solid #777;
+
+  font-size: clamp(18px, 1.4vw, 24px);
+}
+
+/* --- Contenido --- */
+
+.contenido {
+  padding: clamp(28px, 4vh, 45px) clamp(20px, 4vw, 46px) 0;
+}
+
+.fila {
+  min-height: 62px;
+
+  display: grid;
+  grid-template-columns: minmax(95px, 38%) minmax(140px, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.fila label {
+  text-align: right;
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+
+.fila input {
+  width: 100%;
+  height: clamp(42px, 5vh, 48px);
+
+  padding: 0 10px;
+
+  border: 1px solid #bbb;
+  background: #ffffff;
+
+  font-size: 16px;
+}
+
+/* --- Botones --- */
+
+.botones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: clamp(24px, 6vw, 90px);
+  margin: 34px 24px 26px;
+}
+
+.boton {
+  width: clamp(120px, 10vw, 165px);
+  height: 48px;
+
+  border: 1px solid #7591c2;
+  border-radius: 6px;
+  background: linear-gradient(#79aaf4, #3973d8);
+
+  color: #ffffff;
+  font-size: clamp(15px, 1.1vw, 18px);
+
+  cursor: pointer;
+}
+
+.error {
+  padding: 8px 20px 0;
+  text-align: center;
+  color: #a40000;
+  font-size: 14px;
+}
+
+@media (max-width: 560px) {
+  .contenido {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .fila {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .fila label {
+    font-size: 14px;
+  }
+
+  .botones {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ventana-autenticacion {
+    width: calc(100vw - 16px);
+  }
+
+  .titulo {
+    min-height: 54px;
+    padding: 10px 16px;
+    font-size: 17px;
+  }
+
+  .contenido {
+    padding: 18px 14px 0;
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .fila label {
+    text-align: left;
+  }
+
+  .botones {
+    gap: 10px;
+    margin: 20px 12px 18px;
+  }
+
+  .boton {
+    width: min(135px, 42vw);
+  }
+}

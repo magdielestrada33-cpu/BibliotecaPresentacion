@@ -1,0 +1,23 @@
+<section class="panel-guia" [attr.aria-label]="titulo"><header class="guia-encabezado"><h2>{{titulo}}:</h2></header>
+@if(mensaje){<div class="guia-estado-mensaje" [class.error]="error" role="status">{{mensaje}}<button type="button" (click)="mensaje=''">Cerrar</button></div>}
+<div class="guia-listas">
+ <div class="asig-columna"><div class="asig-controles"><h3>Lista de {{tipo==='rolusu'?'Usuarios':tipo==='rolme'?'Roles':'Menús'}}</h3>
+ <label class="guia-campo" style="margin-bottom:5px">Filtro: <input [placeholder]="'Buscar '+padreLabel" [(ngModel)]="filtroPadres" (keyup.enter)="paginaPadres=1" (input)="paginaPadres=1"></label>
+ <div class="asig-reserva" aria-hidden="true"></div></div>
+ <div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th class="guia-accion">#</th><th>{{padreLabel}}</th></tr></thead><tbody>
+ @for(p of padresPagina;track idPadre(p)){<tr [class.guia-seleccionada]="seleccionado===idPadre(p)"><td class="guia-accion"><input type="radio" name="padreSeleccionado" [checked]="seleccionado===idPadre(p)" (change)="seleccionarPadre(idPadre(p))" [attr.aria-label]="nombrePadre(p)"></td><td>{{nombrePadre(p)}}</td></tr>}
+ @empty{<tr><td colspan="2" class="guia-vacio">No hay registros</td></tr>}
+ </tbody></table></div>
+ <nav class="guia-paginador" aria-label="Paginación del listado izquierdo"><button type="button" (click)="irPadres(paginaPadres-1)" [disabled]="paginaPadres===1">&lt;&lt;</button>@for(n of paginasPadres();track n){<button type="button" [class.actual]="n===paginaPadres" (click)="irPadres(n)">{{n}}</button>}<button type="button" (click)="irPadres(paginaPadres+1)" [disabled]="paginaPadres===totalPadres">&gt;&gt;</button></nav>
+ </div>
+ <div class="asig-columna"><div class="asig-controles"><h3>Lista de {{tipo==='mepro'?'Procesos':tipo==='rolme'?'Menús':'Roles'}}</h3>
+ <label class="guia-campo" style="margin-bottom:5px">Filtro: <input [placeholder]="'Buscar '+hijoLabel" [(ngModel)]="filtroHijos" (keyup.enter)="paginaHijos=1" (input)="paginaHijos=1"></label>
+ <div class="guia-estados" style="margin:0 0 8px;justify-content:flex-end"><label><input type="radio" name="filtroAsignado" value="S" [(ngModel)]="filtro" (change)="paginaHijos=1">Sí asignados</label><label><input type="radio" name="filtroAsignado" value="N" [(ngModel)]="filtro" (change)="paginaHijos=1">No asignados</label><label><input type="radio" name="filtroAsignado" value="T" [(ngModel)]="filtro" (change)="paginaHijos=1">Todos</label></div></div>
+ <div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th class="guia-accion">#</th><th>{{hijoLabel}}</th></tr></thead><tbody>
+ @for(h of hijosPagina;track h.id){<tr><td class="guia-accion"><input type="checkbox" [disabled]="!seleccionado" [checked]="asignados.includes(h.id)" (change)="cambiarAsignacion(h,$any($event.target).checked)" [attr.aria-label]="'Asignar '+h.nombre"></td><td>{{h.nombre}}</td></tr>}
+ @empty{<tr><td colspan="2" class="guia-vacio">{{seleccionado?'No hay registros con este filtro.':'Seleccione un '+padreLabel+'.'}}</td></tr>}
+ </tbody></table></div>
+ <nav class="guia-paginador" aria-label="Paginación del listado derecho"><button type="button" (click)="irHijos(paginaHijos-1)" [disabled]="paginaHijos===1">&lt;&lt;</button>@for(n of paginasHijos();track n){<button type="button" [class.actual]="n===paginaHijos" (click)="irHijos(n)">{{n}}</button>}<button type="button" (click)="irHijos(paginaHijos+1)" [disabled]="paginaHijos===totalHijos">&gt;&gt;</button></nav>
+ </div>
+</div>
+</section>

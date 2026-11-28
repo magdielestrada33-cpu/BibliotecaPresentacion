@@ -1,0 +1,13 @@
+/* B-5: diálogo propio en vez de confirm/alert del navegador. */
+.fondo-modal { position:fixed; inset:0; display:grid; place-items:center; padding:15px;
+  background:rgba(0,0,0,.22); z-index:350; }
+.modal { box-sizing:border-box; width:min(350px,95vw); min-height:138px;
+  border:1px solid #444; border-radius:15px; background:#efefef; padding:19px 18px 16px;
+  box-shadow:0 7px 16px #0003; text-align:center; }
+h3 { margin:0 0 12px; font-size:13px; font-weight:600; color:#222; }
+p { margin:8px 0 17px; font-size:13px; line-height:1.5; color:#111; font-weight:600; }
+.acciones { display:flex; align-items:center; justify-content:space-evenly; gap:18px; margin-top:14px; }
+button { min-width:90px; min-height:30px; border:1px solid #5888c1; border-radius:4px;
+ background:linear-gradient(#76aafa,#2868be); color:#fff; font-size:12px; font-weight:600; cursor:pointer; }
+button:hover { filter:brightness(1.07); }
+button:focus-visible { outline:2px solid #215c99; outline-offset:2px; }

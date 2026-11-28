@@ -1,0 +1,24 @@
+<div class="ventana-modificar-foto">
+  <div class="titulo">Modificar Foto..</div>
+
+  <div class="contenido">
+    <div class="fila-foto">
+      <label for="nombreFoto">Nueva Foto:</label>
+      <input id="nombreFoto" class="nombre-archivo" type="text" [value]="nombreArchivo" readonly>
+
+      <label class="boton-browse">
+        Browse
+        <input type="file" accept="image/*" (change)="seleccionarArchivo($event)">
+      </label>
+    </div>
+  </div>
+
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  <div class="botones">
+    <button type="button" class="boton" (click)="modificar()">Modificar</button>
+    <button type="button" class="boton" (click)="cancelar()">Cancelar</button>
+  </div>
+</div>

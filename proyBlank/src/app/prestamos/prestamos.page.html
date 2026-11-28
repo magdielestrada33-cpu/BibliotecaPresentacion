@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Lista Préstamos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button aria-label="Actualizar préstamos" (click)="cargarInformacion()" [disabled]="cargando">
+        <ion-icon name="refresh-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+      <ion-button aria-label="Cerrar sesión" (click)="salir()">
+        <ion-icon name="log-out-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true" class="prestamos-pagina">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+  <main class="contenedor">
+    <section class="bienvenida">
+      <p class="etiqueta">MI BIBLIOTECA</p>
+      <h1>Mis préstamos</h1>
+      <p>Usuario: <strong>{{ usuario }}</strong></p>
+    </section>
+    @if (cargando) {
+      <p class="cargando"><ion-spinner name="crescent"></ion-spinner> Consultando préstamos...</p>
+    }
+    @if (error) {
+      <div class="mensaje-error" role="alert">{{ error }}
+        <ion-button fill="clear" size="small" (click)="cargarInformacion()">Reintentar</ion-button>
+      </div>
+    }
+    @if (!cargando && !error && prestamos.length === 0) {
+      <section class="vacio">
+        <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
+        <h2>No tiene préstamos registrados</h2>
+        <p>Cuando la biblioteca registre un préstamo a su nombre, aparecerá aquí.</p>
+      </section>
+    }
+    @for (prestamo of prestamos; track prestamo.codp) {
+      <article class="prestamo">
+        <button type="button" class="encabezado" (click)="alternar(prestamo)"
+          [attr.aria-expanded]="abierto === prestamo.codp" [attr.aria-controls]="'detalle-' + prestamo.codp">
+          <span class="numero">Préstamo {{ prestamo.codp }}</span>
+          <span class="estado" [class.anulado]="prestamo.estado !== 1">{{ prestamo.estado === 1 ? 'Activo' : 'Anulado' }}</span>
+          <ion-icon name="chevron-down-outline" [class.girado]="abierto === prestamo.codp" aria-hidden="true"></ion-icon>
+        </button>
+        <div class="datos">
+          <p><strong>Tipo:</strong> {{ prestamo.tipo }}</p>
+          <p><strong>Fecha:</strong> {{ prestamo.fecha }}</p>
+          <p><strong>Inicio:</strong> {{ prestamo.fini }} <strong>Fin:</strong> {{ prestamo.ffin }}</p>
+        </div>
+        @if (abierto === prestamo.codp) {
+          <section class="detalle" [id]="'detalle-' + prestamo.codp">
+            <h3>Libros del préstamo</h3>
+            @if (cargandoDetalle === prestamo.codp) {
+              <p class="cargando"><ion-spinner name="dots"></ion-spinner> Cargando libros...</p>
+            } @else if (errorDetalle) {
+              <p class="mensaje-error" role="alert">{{ errorDetalle }}</p>
+            } @else {
+              @for (libro of prestamo.detalles; track libro.codinv) {
+                <div class="libro">
+                  <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
+                  <div><strong>{{ libro.titulo }}</strong><small>Inventario N.º {{ libro.codinv }}</small></div>
+                  <span class="situacion" [class.devuelto]="libro.estado !== 1">{{ libro.estado === 1 ? 'Pendiente' : 'Devuelto' }}</span>
+                </div>
+              } @empty { <p class="sin-libros">Este préstamo no tiene libros registrados.</p> }
+            }
+          </section>
+        }
+      </article>
+    }
+  </main>
+</ion-content>

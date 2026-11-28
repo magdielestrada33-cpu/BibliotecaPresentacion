@@ -1,0 +1,44 @@
+<section class="gestion-catalogo">
+  <div class="encabezado-gestion">
+    <div class="titulo-bloque"><h2>Gestión Autores :</h2></div>
+    <button class="boton-nuevo" type="button" (click)="nuevo()"><img src="img/bootstrap/nuevo.svg" alt="Nuevo Autor"><span>Nuevo Autor</span></button>
+  </div>
+
+  <div class="filtros">
+    <label class="filtro-texto"><span>Filtro:</span><input type="text" [(ngModel)]="filtro" (keyup.enter)="aplicarFiltro()" placeholder="Nombre y apellidos"></label>
+    <div class="estado-filtro">
+      <label><input type="radio" name="estadoAutor" value="A" [(ngModel)]="estadoFiltro" (change)="cambiarEstado()"> Activos</label>
+      <label><input type="radio" name="estadoAutor" value="B" [(ngModel)]="estadoFiltro" (change)="cambiarEstado()"> Bajas</label>
+      <label><input type="radio" name="estadoAutor" value="T" [(ngModel)]="estadoFiltro" (change)="cambiarEstado()"> Todos</label>
+    </div>
+  </div>
+
+  <div class="tabla-wrap"><table><thead><tr><th>Apellidos y Nombres</th><th class="col-estado">Estado</th><th class="col-accion">M</th><th class="col-accion">B</th><th class="col-accion">H</th><th class="col-accion">V</th></tr></thead><tbody>
+    @for (item of pagina; track item.coda) {
+      <tr><td>{{ nombreCompleto(item) }}</td><td class="col-estado"><img class="estado-img" [src]="item.estado === 1 ? 'img/bootstrap/activo.svg' : 'img/bootstrap/baja.svg'" [alt]="item.estado === 1 ? 'Activo' : 'Baja'"></td>
+      <td class="col-accion"><button class="accion" type="button" title="Modificar" (click)="editar(item)"><img src="img/bootstrap/editar.svg" alt="Modificar"></button></td>
+      <td class="col-accion">@if (item.estado === 1) {<button class="accion" type="button" title="Eliminar" (click)="pedirAnular(item)"><img src="img/bootstrap/eliminar.svg" alt="Eliminar"></button>}</td>
+      <td class="col-accion">@if (item.estado === 0) {<button class="accion" type="button" title="Habilitar" (click)="pedirHabilitar(item)"><img src="img/bootstrap/habilitar.svg" alt="Habilitar"></button>}</td>
+      <td class="col-accion"><button class="accion" type="button" title="Visualizar / imprimir" (click)="verDetalle(item)"><img src="img/bootstrap/imprimir.svg" alt="Visualizar"></button></td></tr>
+    } @empty {<tr><td colspan="6" class="vacio">No existen autores para mostrar.</td></tr>}
+  </tbody></table></div>
+
+  <nav class="paginador" aria-label="Paginación de autores"><button class="control" type="button" [disabled]="paginaActual === 1" (click)="irPagina(paginaActual - 1)">&lt;&lt;</button><div class="paginas-deslizantes">@for (n of paginasVisibles; track n) {<button type="button" [class.activa]="n === paginaActual" (click)="irPagina(n)">{{ n }}</button>}</div><button class="control" type="button" [disabled]="paginaActual === totalPaginas" (click)="irPagina(paginaActual + 1)">&gt;&gt;</button></nav>
+</section>
+
+@if (modo) {
+  <div class="fondo-modal"><section class="modal-formulario" role="dialog" aria-modal="true"><div class="cabecera-modal">{{ modo === 'nuevo' ? 'Adicionar Nuevo Autor..' : 'Modificar Datos del Autor..' }}</div><div class="cuerpo-modal">
+    <label class="campo-formulario"><span>Nombre:</span><input type="text" [(ngModel)]="formulario.nombre" maxlength="60"></label>
+    <label class="campo-formulario"><span>Ap. Paterno:</span><input type="text" [(ngModel)]="formulario.ap" maxlength="40"></label>
+    <label class="campo-formulario"><span>Ap. Materno:</span><input type="text" [(ngModel)]="formulario.am" maxlength="40"></label>
+    <div class="fila-genero"><span>Género:</span><label><input type="radio" name="generoAutor" value="M" [(ngModel)]="formulario.genero"> Masculino</label><label><input type="radio" name="generoAutor" value="F" [(ngModel)]="formulario.genero"> Femenino</label></div>
+    <div class="botones-modal"><button class="boton-azul" type="button" (click)="solicitarGuardar()">{{ modo === 'nuevo' ? 'Guardar' : 'Modificar' }}</button><button class="boton-azul" type="button" (click)="cancelarFormulario()">Cancelar</button></div>
+  </div></section></div>
+}
+
+@if (detalle) {
+  <div class="fondo-modal"><section class="modal-detalle" role="dialog" aria-modal="true"><div class="cabecera-modal">Datos Completos del Autor</div><div class="detalle-grid"><div><b>Código:</b></div><div>{{ detalle.coda }}</div><div><b>Nombre:</b></div><div>{{ nombreCompleto(detalle) }}</div><div><b>Género:</b></div><div>{{ detalle.genero === 'M' ? 'Masculino' : detalle.genero === 'F' ? 'Femenino' : 'No registrado' }}</div><div><b>Estado:</b></div><div>{{ detalle.estado === 1 ? 'Activo' : 'Baja' }}</div></div><div class="cuerpo-modal"><div class="botones-modal"><button class="boton-azul" type="button" (click)="imprimirDetalle()">Imprimir</button><button class="boton-azul" type="button" (click)="cerrarDetalle()">Cerrar</button></div></div></section></div>
+}
+
+@if (confirmacionAccion) {<app-modal-mensaje [titulo]="confirmacionTitulo" [mensaje]="confirmacionMensaje" [confirmar]="true" (aceptarClick)="confirmar()" (cancelarClick)="cancelarConfirmacion()"></app-modal-mensaje>}
+@if (modalMensaje) {<app-modal-mensaje [titulo]="modalTitulo" [mensaje]="modalMensaje" (aceptarClick)="cerrarMensaje()"></app-modal-mensaje>}

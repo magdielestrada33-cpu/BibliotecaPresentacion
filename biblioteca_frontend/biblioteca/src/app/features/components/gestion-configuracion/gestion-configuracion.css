@@ -1,0 +1,5 @@
+@import '../gestion-textos/gestion-textos.css';
+
+.modal-rol-menu { width:min(375px,95vw); min-height:135px; }
+.modal-rol-menu .guia-form-fila { grid-template-columns:128px minmax(0,1fr); margin:16px 10px; }
+.modal-rol-menu .modal-guia-botones { justify-content:space-evenly; gap:30px; }

@@ -1,0 +1,40 @@
+<div class="ventana-conexion">
+  <div class="contenido-usuario">
+    <div class="zona-foto">
+      <div class="foto-usuario">
+        <img [src]="fotoUrl" alt="Foto del usuario">
+      </div>
+
+      @if (usuario) {
+        <button
+          class="cambiar-foto"
+          type="button"
+          (click)="cambiarFoto()">
+          Cambiar foto
+        </button>
+      }
+    </div>
+
+    <div class="nombre-usuario">
+      <span>{{ nombreCompleto }}</span>
+    </div>
+  </div>
+
+  <div class="pie-conexion">
+    @if (usuario) {
+      <button
+        type="button"
+        class="boton-conectar"
+        (click)="desconectar()">
+        Desconectar
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="boton-conectar"
+        (click)="conectar()">
+        Conectarse
+      </button>
+    }
+  </div>
+</div>

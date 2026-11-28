@@ -1,0 +1,47 @@
+<section class="panel-guia" aria-label="B-12 Gestión Préstamos">
+ <header class="guia-encabezado"><h2>Gestión Préstamos:</h2><button class="guia-nuevo" type="button" (click)="nuevo()"><img src="img/bootstrap/nuevo.svg" alt=""><span>Nuevo Préstamo</span></button></header>
+ 
+ <div class="guia-filtros">
+ <label class="guia-campo fecha-manual">Fecha Inicio: <input type="text" class="campo-fecha" inputmode="numeric" maxlength="20" placeholder="__/__/____" [value]="desdeTexto" (input)="escribirFecha($event,'desde')" (keydown)="teclaFecha($event)" (keyup.enter)="aplicar()" aria-label="Fecha Inicio DD/MM/AAAA"></label>
+ <label class="guia-campo fecha-manual">Fecha Fin: <input type="text" class="campo-fecha" inputmode="numeric" maxlength="20" placeholder="__/__/____" [value]="hastaTexto" (input)="escribirFecha($event,'hasta')" (keydown)="teclaFecha($event)" (keyup.enter)="aplicar()" aria-label="Fecha Fin DD/MM/AAAA"></label>
+ <label class="guia-campo ancho">Estudiante: <input placeholder="Nombre y apellidos" [(ngModel)]="filtro" (keyup.enter)="aplicar()"></label>
+ <button class="guia-buscar" type="button" title="Buscar estudiante" (click)="aplicar()"><img src="img/bootstrap/buscar.svg" alt=""> Buscar</button>
+ <div class="guia-estados"><label><input type="radio" name="estadoPrestamo" value="A" [(ngModel)]="estado" (change)="paginaActual=1">Activos</label><label><input type="radio" name="estadoPrestamo" value="B" [(ngModel)]="estado" (change)="paginaActual=1">Bajas</label><label><input type="radio" name="estadoPrestamo" value="T" [(ngModel)]="estado" (change)="paginaActual=1">Todos</label></div>
+ </div>
+ <div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th class="guia-accion">#</th><th>CodPres.</th><th>Fecha</th><th>Estudiante</th><th>F. Inicio</th><th>F. Fin</th><th>Tipo Pres.</th><th>Estado</th><th class="guia-accion">B</th><th class="guia-accion">V</th></tr></thead><tbody>
+ @for(p of pagina;track p.codp){<tr [class.guia-seleccionada]="seleccionado?.codp===p.codp"><td class="guia-accion"><input type="radio" name="prestamoSeleccionado" [checked]="seleccionado?.codp===p.codp" (change)="seleccionado=p" [attr.aria-label]="'Préstamo '+p.codp"></td><td>{{p.codp}}</td><td>{{p.fecha}}</td><td>{{p.persona}}</td><td>{{p.fini}}</td><td>{{p.ffin}}</td><td>{{p.tipopres===1?'Domicilio':'Sala'}}</td><td class="guia-estado"><img [src]="p.estado===1?'img/bootstrap/activo.svg':'img/bootstrap/baja.svg'" [alt]="p.estado===1?'Activo':'Anulado'"></td>
+ <td class="guia-accion">@if(p.estado===1){<button class="guia-icono" type="button" title="Anular préstamo" (click)="anular(p)"><img src="img/bootstrap/eliminar.svg" alt="Anular"></button>}</td>
+ <td class="guia-accion"><button class="guia-icono" type="button" title="Imprimir comprobante" (click)="imprimir(p)"><img src="img/bootstrap/imprimir.svg" alt="Imprimir"></button></td></tr>}
+ @empty{<tr><td colspan="10" class="guia-vacio">No se encontraron préstamos.</td></tr>}
+ </tbody></table></div>
+ <nav class="guia-paginador" aria-label="Páginas de préstamos"><button type="button" (click)="irPagina(paginaActual-1)" [disabled]="paginaActual===1">&lt;&lt;</button>@for(n of paginasVisibles;track n){<button type="button" [class.actual]="n===paginaActual" (click)="irPagina(n)">{{n}}</button>}<button type="button" (click)="irPagina(paginaActual+1)" [disabled]="paginaActual===totalPaginas">&gt;&gt;</button></nav>
+ <div class="guia-detalle"><h3>DETALLE DE PRÉSTAMO:</h3><div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th>Cod. Inv.</th><th>Título Ejemplar</th><th>Estado</th></tr></thead><tbody>
+ @if(seleccionado){@for(d of seleccionado.detalles;track d.codinv){<tr><td>{{d.codinv}}</td><td>{{d.titulo}}</td><td>{{d.estado===1?'Prestado':'Devuelto'}}</td></tr>}}
+ @else{<tr><td colspan="3" class="guia-vacio">Seleccione un préstamo para visualizar el detalle.</td></tr>}
+ </tbody></table></div></div>
+</section>
+@if(modal){<div class="overlay-guia"><section class="modal-guia modal-prestamo" role="dialog" aria-modal="true">
+  <header class="modal-guia-titulo">Nuevo Préstamo ..</header>
+  <div class="guia-form-fila"><label for="fecha-registro">Fecha:</label><div class="fecha-prestamo">
+    <input id="fecha-registro" type="text" inputmode="numeric" maxlength="20" placeholder="__/__/____" [value]="fechaRegistroTexto" (input)="escribirFecha($event,'fecha')" (keydown)="teclaFecha($event)" aria-label="Fecha del préstamo DD/MM/AAAA" autocomplete="off">
+    <span class="contenedor-calendario"><button type="button" class="calendario-boton" (click)="abrirCalendario(calRegistro)" title="Seleccionar fecha del préstamo" aria-label="Abrir calendario de fecha del préstamo"><img src="img/bootstrap/calendario.svg" alt=""></button><input #calRegistro class="calendario-nativo" type="date" tabindex="-1" [value]="fechaTransaccion" (change)="seleccionarFecha('fecha',calRegistro.value)" aria-label="Fecha del préstamo en calendario"></span>
+  </div></div>
+  <div class="guia-form-fila"><label for="fecha-inicio-prestamo">Fecha Inicio:</label><div class="fecha-prestamo">
+    <input id="fecha-inicio-prestamo" type="text" inputmode="numeric" maxlength="20" placeholder="__/__/____" [value]="finiTexto" (input)="escribirFecha($event,'inicio')" (keydown)="teclaFecha($event)" aria-label="Fecha inicio DD/MM/AAAA" autocomplete="off">
+    <span class="contenedor-calendario"><button type="button" class="calendario-boton" (click)="abrirCalendario(calInicio)" title="Seleccionar fecha inicio" aria-label="Abrir calendario de fecha inicio"><img src="img/bootstrap/calendario.svg" alt=""></button><input #calInicio class="calendario-nativo" type="date" tabindex="-1" [value]="formulario.fini" (change)="seleccionarFecha('inicio',calInicio.value)" aria-label="Fecha inicio en calendario"></span>
+  </div></div>
+  <div class="guia-form-fila"><label for="fecha-fin-prestamo">Fecha Fin:</label><div class="fecha-prestamo">
+    <input id="fecha-fin-prestamo" type="text" inputmode="numeric" maxlength="20" placeholder="__/__/____" [value]="ffinTexto" (input)="escribirFecha($event,'fin')" (keydown)="teclaFecha($event)" aria-label="Fecha fin DD/MM/AAAA" autocomplete="off">
+    <span class="contenedor-calendario"><button type="button" class="calendario-boton" (click)="abrirCalendario(calFin)" title="Seleccionar fecha fin" aria-label="Abrir calendario de fecha fin"><img src="img/bootstrap/calendario.svg" alt=""></button><input #calFin class="calendario-nativo" type="date" tabindex="-1" [value]="formulario.ffin" (change)="seleccionarFecha('fin',calFin.value)" aria-label="Fecha fin en calendario"></span>
+  </div></div>
+  <div class="guia-form-fila"><span>Tipo Préstamo:</span><div class="grupo-radio"><label><input type="radio" name="tipoPres" [checked]="formulario.tipopres===2" (change)="formulario.tipopres=2">En Sala</label><label><input type="radio" name="tipoPres" [checked]="formulario.tipopres===1" (change)="formulario.tipopres=1">Domicilio</label></div></div>
+  <label class="guia-form-fila"><span>Estudiante:</span><select [(ngModel)]="formulario.ci" aria-label="Seleccionar estudiante"><option [ngValue]="null">Seleccionar Estudiante</option>@for(l of lectores;track l.ci){<option [ngValue]="l.ci">{{nombreLector(l)}} — CI {{l.ci}}</option>}</select></label>
+  <div class="detalle-ejemplares-prestamo"><h3>DETALLE EJEMPLARES:</h3>
+  <div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th class="columna-mas">#</th><th>Cod.Inv.</th><th>Título Ejemplar</th><th class="columna-mas">E</th></tr></thead><tbody>
+  @for(id of filas;track $index;let i=$index){<tr><td class="columna-mas">@if(i===0){<button type="button" class="guia-boton-icono" (click)="agregarFila()" title="Ingresar nueva fila"><img src="img/bootstrap/mas-circulo.svg" alt="Agregar fila"></button>}@else{<span>{{i+1}}</span>}</td><td>{{filas[i]||''}}</td><td><select [ngModel]="filas[i]" (ngModelChange)="cambiarFila(i,$event)" [attr.aria-label]="'Ejemplar fila '+(i+1)"><option [ngValue]="0">Seleccione un ejemplar libre</option>@for(e of opcionesFila(i);track e.codinv){<option [ngValue]="e.codinv">{{e.titulo}} — {{e.codinv}}</option>}</select></td><td class="columna-mas"><button type="button" class="guia-boton-icono" title="Eliminar fila" (click)="quitarFila(i)"><img src="img/bootstrap/quitar-circulo.svg" alt="Quitar fila"></button></td></tr>}
+  </tbody></table></div></div>
+  <div class="modal-guia-botones"><button type="button" (click)="guardar()">Guardar</button><button type="button" (click)="modal=false">Cancelar</button></div>
+</section></div>}
+
+@if(confirmacion){<app-modal-mensaje titulo="" [mensaje]="confirmacion" [confirmar]="true" (aceptarClick)="aceptarConfirmacion()" (cancelarClick)="cancelarConfirmacion()"/>}
+@if(mensaje && !confirmacion){<app-modal-mensaje [titulo]="error?'Atención':'Aviso'" [mensaje]="mensaje" (aceptarClick)="mensaje=''"/>}

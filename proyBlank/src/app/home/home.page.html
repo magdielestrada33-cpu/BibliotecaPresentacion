@@ -1,0 +1,30 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <main class="login-shell">
+    <div class="marca"><img src="assets/logo-biblioteca.png" alt="Logo de la biblioteca" width="92" height="92" /></div>
+    <p class="institucion">UAJMS · TALLER I</p>
+    <h1>Biblioteca</h1>
+    <p class="subtitulo">Sistema de Control e Inventario Bibliotecario</p>
+
+    <section class="login-box" aria-labelledby="titulo-login">
+      <h2 id="titulo-login">INICIAR SESIÓN CON:</h2>
+      <form (ngSubmit)="ingresar()">
+        <ion-label for="login">Login:</ion-label>
+        <ion-input id="login" name="login" aria-label="Usuario" type="text"
+          fill="outline" placeholder="Ingrese login." autocomplete="username"
+          [(ngModel)]="login" [disabled]="cargando" required></ion-input>
+        <ion-label for="passwd">Password:</ion-label>
+        <ion-input id="passwd" name="passwd" aria-label="Contraseña" type="password"
+          fill="outline" placeholder="Ingrese su password." autocomplete="current-password"
+          [(ngModel)]="passwd" [disabled]="cargando" required></ion-input>
+        @if (error) {
+          <p class="error" role="alert">{{ error }}</p>
+        }
+        <ion-button expand="block" type="submit" [disabled]="cargando" class="ingresar">
+          @if (cargando) { <ion-spinner name="crescent" aria-label="Conectando"></ion-spinner> }
+          @else { <ion-icon name="log-in-outline" slot="start"></ion-icon> Ingresar }
+        </ion-button>
+      </form>
+    </section>
+    <p class="pie">Consulta personal de préstamos de libros</p>
+  </main>
+</ion-content>

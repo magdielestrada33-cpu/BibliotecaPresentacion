@@ -1,0 +1,223 @@
+.ventana-conexion {
+  width: 100%;
+  max-width: 440px;
+
+  max-height: calc(
+    100dvh -
+    var(--header-height) -
+    24px
+  );
+
+  position: relative;
+
+  overflow: auto;
+
+  border: 1px solid #c7c7c7;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.16);
+
+  box-sizing: border-box;
+}
+
+/* --- Pestaña */
+
+.ventana-conexion::before {
+  content: '';
+
+  position: absolute;
+
+  top: -16px;
+  right: 24px;
+
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 16px solid #c7c7c7;
+}
+
+.ventana-conexion::after {
+  content: '';
+
+  position: absolute;
+
+  top: -14px;
+  right: 25px;
+
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-bottom: 15px solid #ffffff;
+}
+
+/* --- Usuario */
+
+.contenido-usuario {
+  min-height: 170px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(115px, 38%)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.zona-foto {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  padding: 16px 8px;
+}
+
+.foto-usuario {
+  width: clamp(90px, 8vw, 125px);
+  height: clamp(90px, 8vw, 125px);
+
+  overflow: hidden;
+
+  background: #f3f3f3;
+}
+
+.foto-usuario img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.cambiar-foto {
+  width: clamp(90px, 8vw, 125px);
+  height: 30px;
+
+  border: 0;
+
+  background: #3474e8;
+
+  color: #ffffff;
+
+  font-size: clamp(11px, 1vw, 14px);
+
+  cursor: pointer;
+}
+
+.nombre-usuario {
+  min-width: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(12px, 2vw, 22px);
+
+  text-align: center;
+
+  font-size: clamp(13px, 1vw, 17px);
+
+  overflow-wrap: anywhere;
+}
+
+/* --- Pie */
+
+.pie-conexion {
+  min-height: clamp(60px, 9vh, 78px);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.boton-conectar {
+  width: min(150px, 70%);
+  height: clamp(38px, 5vh, 44px);
+
+  border: 1px solid #3765b4;
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      #5b98f3,
+      #205ccd
+    );
+
+  color: #ffffff;
+
+  font-size: clamp(14px, 1.2vw, 17px);
+
+  cursor: pointer;
+}
+
+/* --- Pantalla pequeña */
+
+@media (max-width: 650px) {
+
+  .contenido-usuario {
+    min-height: 145px;
+
+    grid-template-columns:
+      minmax(95px, 36%)
+      minmax(0, 1fr);
+  }
+
+  .zona-foto {
+    padding: 12px 6px;
+  }
+
+  .foto-usuario {
+    width: 90px;
+    height: 90px;
+  }
+
+  .cambiar-foto {
+    width: 90px;
+    height: 28px;
+
+    font-size: 11px;
+  }
+
+  .nombre-usuario {
+    padding: 10px;
+
+    font-size: 13px;
+  }
+
+}
+
+/* --- Muy pequeña */
+
+@media (max-width: 430px) {
+
+  .contenido-usuario {
+    grid-template-columns:
+      90px
+      minmax(0, 1fr);
+  }
+
+  .foto-usuario {
+    width: 78px;
+    height: 78px;
+  }
+
+  .cambiar-foto {
+    width: 78px;
+
+    font-size: 10px;
+  }
+
+  .nombre-usuario {
+    font-size: 12px;
+  }
+
+  .pie-conexion {
+    min-height: 55px;
+  }
+
+}

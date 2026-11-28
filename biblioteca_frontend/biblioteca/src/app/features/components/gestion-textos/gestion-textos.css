@@ -1,0 +1,79 @@
+:host { display: block; font-family: Arial, sans-serif; color: #233342; }
+.panel { background: #fff; padding: 18px; border-radius: 9px; border: 1px solid #d4e1e9; box-shadow: 0 2px 8px #092b5010; }
+h2 { margin: 0 0 16px; font-size: 21px; color: #096f9d; }
+h3 { margin: 8px 0; font-size: 16px; }
+.herramientas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.herramientas label, .fila label { font-size: 13px; }
+input, select, textarea { padding: 8px 9px; border-radius: 5px; border: 1px solid #9db8c5; max-width: 100%; font: inherit; font-size: 13px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #78aecd; }
+input[type="checkbox"], input[type="radio"] { accent-color: #137fb2; }
+button { border: 1px solid #a5c8da; background: #eef6fb; color: #155171; padding: 8px 11px; border-radius: 5px; cursor: pointer; font: inherit; font-size: 13px; }
+button:hover { background: #dceef8; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.principal { background: #1580bc; color: white; border-color: #146995; }
+button.peligro { color: #ad2433; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabla th { background: #e3f1fa; color: #175a7d; text-align: left; }
+.tabla th, .tabla td { padding: 8px; border: 1px solid #cfdee7; vertical-align: top; }
+.tabla tbody tr:nth-child(even) { background: #f7fbfd; }
+.acciones { white-space: nowrap; }
+.acciones button { margin: 2px; padding: 4px 7px; }
+.paginador { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin-top: 12px; }
+.paginador button.activo { background: #137cac; color: white; }
+.overlay { position: fixed; inset: 0; background: #0b293f91; display: flex; justify-content: center; align-items: center; z-index: 30; padding: 12px; }
+.ventana { background: white; padding: 20px; border-radius: 8px; max-width: 760px; width: 100%; max-height: 88vh; overflow: auto; }
+.formulario { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.formulario label { display: grid; gap: 5px; font-size: 13px; }
+.formulario .ancho { grid-column: 1/-1; }
+.fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.selecciones { display:flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 1px solid #d8e6ec; border-radius: 6px; max-height: 160px; overflow: auto; }
+.selecciones label { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; white-space: nowrap; }
+.botones { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:16px; }
+.error { background: #fff1ef; border: 1px solid #daaaa0; color:#93272c; padding:10px; border-radius:5px; margin-bottom:12px; }
+.ok { background: #effaef; border: 1px solid #a9cda8; color:#25733b; padding:10px; border-radius:5px; margin-bottom:12px; }
+.recuadro { background: #f4f9fc; padding: 12px; margin: 12px 0; border: 1px solid #d0e2ec; border-radius: 6px; }
+.scroll { max-width: 100%; overflow-x:auto; }
+@media(max-width: 650px) { .formulario { grid-template-columns: 1fr; } .panel { padding: 10px; } }
+
+/* B-10.1/B-10.2: filas compactas siguiendo la figura del proyecto. */
+.modal-texto { width:min(520px,95vw); }
+.modal-texto .formulario-texto { font-size:12px; }
+.modal-texto .texto-dos-columnas { display:grid; grid-template-columns:1fr 1fr; gap:3px 13px; }
+.modal-texto .texto-dos-columnas .guia-form-fila { grid-template-columns:74px minmax(0,1fr); }
+.modal-texto .texto-dos-columnas label { min-width:0; }
+.modal-texto .texto-dos-columnas input,.modal-texto .texto-dos-columnas select { min-width:0; }
+.modal-texto .tipo-adicionar,.modal-texto .autor-adicionar { display:flex; align-items:center; gap:7px; }
+.modal-texto .tipo-adicionar select,.modal-texto .autor-adicionar select { flex:1; min-width:0; width:auto; height:27px; }
+.modal-texto .autor-adicionar { margin:5px 0 5px; }
+.modal-texto .tipo-etiquetas { padding-left:100px; }
+.modal-texto .documento-corto small { display:block; overflow-wrap:anywhere; color:#555; }
+@media(max-width:570px){.modal-texto .texto-dos-columnas{grid-template-columns:1fr}.modal-texto .tipo-etiquetas{padding-left:0}}
+
+/* B-10: selector PDF tal como el campo Documento Digital del esquema. */
+.modal-texto .archivo-digital { position:relative; display:flex; align-items:center; gap:5px; cursor:pointer; }
+.modal-texto .archivo-digital input[type=file] { position:absolute; inset:0; width:100%; height:100%!important; opacity:0; cursor:pointer; }
+.modal-texto .archivo-digital .archivo-ruta { flex:1; min-width:0; height:26px; border:1px solid #c4c8cc;
+ background:#fff; padding:3px 4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; box-sizing:border-box; }
+.modal-texto .archivo-digital .archivo-browse { flex:none; display:grid; place-items:center; height:26px;
+ min-width:60px; padding:0 6px; border:1px solid #999; background:linear-gradient(#fff,#ddd); color:#222; }
+.modal-texto .archivo-digital:focus-within .archivo-ruta { outline:2px solid #3b7eb4; }
+
+/* B-10: evitar recorte vertical de nombres en selectores y campos de fecha. */
+.modal-texto { width: min(625px, calc(100vw - 24px)); }
+.modal-texto .tipo-adicionar select,
+.modal-texto .autor-adicionar select {
+  min-height: 36px;
+  height: 36px;
+  padding: 6px 8px;
+  line-height: 1.35;
+  overflow: visible;
+}
+.modal-texto .guia-form-fila input,
+.modal-texto .guia-form-fila select { font-size: 13px; }
+.modal-texto .texto-dos-columnas .guia-form-fila { grid-template-columns: 83px minmax(0, 1fr); }
+.modal-texto .tipo-adicionar, .modal-texto .autor-adicionar { min-width: 0; }
+.modal-texto .detalle-autores { max-width: 420px; width: min(420px, 100%); }
+@media (max-width: 600px) {
+  .modal-texto .texto-dos-columnas { grid-template-columns: 1fr; }
+  .modal-texto .tipo-etiquetas { padding-left: 0; }
+}

@@ -1,0 +1,372 @@
+:host {
+  display: block;
+
+  width: 100%;
+  height: var(--header-height);
+
+  position: relative;
+
+  z-index: 30;
+}
+
+/* --- Cabecera */
+
+.encabezado {
+  width: 100%;
+  height: 100%;
+
+  background: #ffffff;
+}
+
+/* --- Barra superior */
+
+.barra-opciones {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--brand-width)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  background: #ffffff;
+}
+
+/* --- Zona logo */
+
+.marca-biblioteca {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 6px;
+
+  background: #ffffff;
+}
+
+/* --- Botón menú */
+
+.menu-toggle {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  flex: 0 0 auto;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: #0a7f80;
+
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 21px;
+  height: 2px;
+
+  border-radius: 2px;
+
+  background: #ffffff;
+}
+
+/* --- Logo */
+
+.logo-biblioteca {
+  width: clamp(48px, 4vw, 66px);
+  height: clamp(48px, 4vw, 66px);
+
+  flex: 0 0 auto;
+
+  object-fit: contain;
+
+  border-radius: 50%;
+}
+
+/* --- Zona derecha */
+
+.opciones-superiores {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(120px, 1fr)
+    auto
+    minmax(145px, 1fr);
+
+  align-items: center;
+
+  background: #ffffff;
+
+  border: 0;
+}
+
+/* --- Fecha literal */
+
+.fecha-centro {
+  grid-column: 2;
+
+  justify-self: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.fecha-literal {
+  font-size: clamp(10px, 1vw, 16px);
+}
+
+.fecha-literal {
+  font-weight: 500;
+}
+
+
+/* --- Roles + usuario */
+
+.zona-usuario {
+  grid-column: 3;
+
+  justify-self: end;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(6px, 1vw, 14px);
+
+  padding-right: clamp(8px, 1.4vw, 22px);
+}
+
+.roles {
+  width: clamp(130px, 13vw, 210px);
+  height: clamp(34px, 3vw, 44px);
+
+  padding: 0 10px;
+
+  border: 1px solid #b6b6b6;
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  color: #111111;
+
+  font-size: clamp(12px, 1vw, 16px);
+
+  cursor: pointer;
+}
+
+.roles:disabled {
+  color: #111111;
+
+  background: #ffffff;
+
+  opacity: 1;
+
+  cursor: default;
+}
+
+/* --- Usuario */
+
+.usuario-icono {
+  width: clamp(42px, 4vw, 58px);
+  height: clamp(42px, 4vw, 58px);
+
+  flex: 0 0 auto;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.usuario-icono img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+}
+
+/* --- Responsive */
+
+@media (max-width: 900px) {
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .marca-biblioteca {
+    gap: 6px;
+  }
+
+  .logo-biblioteca {
+    width: 44px;
+    height: 44px;
+  }
+
+  .opciones-superiores {
+    grid-template-columns:
+      minmax(110px, 1fr)
+      auto
+      minmax(125px, 1fr);
+  }
+
+  .fecha-literal {
+    font-size: 11px;
+  }
+
+  .roles {
+    width: 105px;
+    height: 36px;
+
+    font-size: 12px;
+  }
+
+  .usuario-icono {
+    width: 42px;
+    height: 42px;
+  }
+
+}
+
+/* --- Pantalla pequeña */
+
+@media (max-width: 650px) {
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+
+    gap: 4px;
+  }
+
+  .menu-toggle span {
+    width: 18px;
+  }
+
+  .logo-biblioteca {
+    width: 38px;
+    height: 38px;
+  }
+
+  .opciones-superiores {
+    grid-template-columns:
+      minmax(95px, 1fr)
+      auto
+      minmax(110px, 1fr);
+  }
+
+  .fecha-centro {
+    gap: 4px;
+  }
+
+  .fecha-literal {
+    font-size: 9px;
+  }
+
+  .zona-usuario {
+    gap: 5px;
+
+    padding-right: 6px;
+  }
+
+  .roles {
+    width: 88px;
+    height: 32px;
+
+    padding: 0 6px;
+
+    font-size: 11px;
+  }
+
+  .usuario-icono {
+    width: 36px;
+    height: 36px;
+  }
+
+}
+
+/* --- Muy pequeña */
+
+@media (max-width: 430px) {
+
+  .menu-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-biblioteca {
+    width: 33px;
+    height: 33px;
+  }
+
+  .opciones-superiores {
+    grid-template-columns:
+      minmax(76px, 1fr)
+      auto
+      minmax(94px, 1fr);
+  }
+
+  .fecha-centro {
+    gap: 3px;
+  }
+
+  .fecha-literal {
+    font-size: 8px;
+  }
+
+  .roles {
+    width: 75px;
+    height: 30px;
+
+    font-size: 10px;
+  }
+
+  .usuario-icono {
+    width: 32px;
+    height: 32px;
+  }
+
+}
+.logo-inicio {display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:2px;cursor:pointer;border-radius:50%;}
+.logo-inicio:focus-visible{outline:2px solid #17608f;outline-offset:3px}

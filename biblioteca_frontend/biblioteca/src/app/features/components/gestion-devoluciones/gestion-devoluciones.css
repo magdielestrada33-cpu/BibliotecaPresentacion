@@ -1,0 +1,4 @@
+@import '../gestion-textos/gestion-textos.css';
+
+.panel-guia .guia-detalle h3 { font-size:12px; letter-spacing:1px; }
+.panel-guia .guia-detalle { width:min(480px,100%); }

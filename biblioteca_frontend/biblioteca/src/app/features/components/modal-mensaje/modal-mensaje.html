@@ -1,0 +1,10 @@
+<div class="fondo-modal">
+  <section class="modal" role="alertdialog" aria-modal="true" [attr.aria-label]="titulo || 'Confirmación'">
+    @if(titulo){<h3>{{titulo}}</h3>}
+    <p>{{mensaje}}</p>
+    <div class="acciones">
+      <button class="primario" type="button" (click)="aceptar()">{{confirmar?'Aceptar':'Cerrar'}}</button>
+      @if(confirmar){<button class="secundario" type="button" (click)="cancelar()">Cancelar</button>}
+    </div>
+  </section>
+</div>

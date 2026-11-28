@@ -1,0 +1,20 @@
+<section class="panel-guia" [attr.aria-label]="tipo==='roles'?'B-15 Gestión Roles':'B-16 Gestión Menús'">
+<header class="guia-encabezado"><h2>Gestión {{tipo==='roles'?'Roles':'Menús'}}:</h2><button class="guia-nuevo" type="button" (click)="nuevo()"><img src="img/bootstrap/nuevo.svg" alt=""><span>Nuevo {{etiqueta}}</span></button></header>
+
+<div class="guia-filtros"><label class="guia-campo ancho">Filtro: <input [(ngModel)]="filtro" (keyup.enter)="aplicar()" [placeholder]="'Nombre del '+etiqueta"></label>
+<div class="guia-estados"><label><input type="radio" name="configEstado" value="A" [(ngModel)]="estado" (change)="paginaActual=1">Activos</label><label><input type="radio" name="configEstado" value="B" [(ngModel)]="estado" (change)="paginaActual=1">Bajas</label><label><input type="radio" name="configEstado" value="T" [(ngModel)]="estado" (change)="paginaActual=1">Todos</label></div></div>
+<div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th>Nombre del {{etiqueta}}</th><th class="guia-estado">Estado</th><th class="guia-accion">M</th><th class="guia-accion">B</th><th class="guia-accion">H</th></tr></thead><tbody>
+@for(r of pagina;track id(r)){<tr><td>{{r.nombre}}</td><td class="guia-estado"><img [src]="r.estado===1?'img/bootstrap/activo.svg':'img/bootstrap/baja.svg'" [alt]="r.estado===1?'Activo':'Baja'"></td>
+<td class="guia-accion"><button type="button" class="guia-icono" title="Modificar" (click)="editar(r)"><img src="img/bootstrap/editar.svg" alt="Editar"></button></td>
+<td class="guia-accion">@if(r.estado===1){<button type="button" class="guia-icono" title="Dar de baja" (click)="cambiarEstado(r,false)"><img src="img/bootstrap/eliminar.svg" alt="Eliminar"></button>}</td>
+<td class="guia-accion">@if(r.estado===0){<button type="button" class="guia-icono" title="Habilitar" (click)="cambiarEstado(r,true)"><img src="img/bootstrap/habilitar.svg" alt="Habilitar"></button>}</td></tr>}
+@empty{<tr><td colspan="5" class="guia-vacio">No se encontraron registros.</td></tr>}</tbody></table></div>
+<nav class="guia-paginador" aria-label="Páginas"><button type="button" (click)="irPagina(paginaActual-1)" [disabled]="paginaActual===1">&lt;&lt;</button>@for(n of paginasVisibles;track n){<button type="button" [class.actual]="n===paginaActual" (click)="irPagina(n)">{{n}}</button>}<button type="button" (click)="irPagina(paginaActual+1)" [disabled]="paginaActual===totalPaginas">&gt;&gt;</button></nav>
+</section>
+@if(modal){<div class="overlay-guia"><section class="modal-guia modal-rol-menu" role="dialog" aria-modal="true"><header class="modal-guia-titulo">{{editando?'Modificar Datos del '+etiqueta+' ..':'Adicionar Nuevo '+etiqueta+' ..'}}</header>
+ <label class="guia-form-fila"><span>Nombre del {{etiqueta}}:</span><input maxlength="40" [(ngModel)]="nombre" autofocus></label>
+ <div class="modal-guia-botones"><button type="button" (click)="guardar()">{{editando?'Modificar':'Guardar'}}</button><button type="button" (click)="modal=false">Cancelar</button></div>
+</section></div>}
+
+@if(confirmacion){<app-modal-mensaje titulo="" [mensaje]="confirmacion" [confirmar]="true" (aceptarClick)="aceptarConfirmacion()" (cancelarClick)="cancelarConfirmacion()"/>}
+@if(mensaje && !confirmacion){<app-modal-mensaje [titulo]="error?'Atención':'Aviso'" [mensaje]="mensaje" (aceptarClick)="mensaje=''"/>}

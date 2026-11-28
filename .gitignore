@@ -1,0 +1,33 @@
+
+# Dependencias
+**/node_modules/
+
+# Java y Spring Boot
+**/target/
+**/*.class
+
+# Angular e Ionic
+**/dist/
+**/www/
+**/.angular/
+
+# Android
+**/build/
+**/.gradle/
+**/local.properties
+**/*.apk
+**/*.aab
+
+# Configuraciones privadas
+**/.env
+**/.env.*
+**/*.keystore
+**/*.jks
+
+# Archivos temporales
+**/*.log
+# Configuración local de Eclipse
+**/.classpath
+**/.project
+**/.settings/
+**/.metadata/

@@ -1,0 +1,21 @@
+<section class="panel-guia catalogo-digital" aria-label="B-20 Búsqueda de Ejemplares Digitales">
+@if(mensaje){<div class="guia-estado-mensaje" [class.error]="error" role="status">{{mensaje}}<button type="button" (click)="mensaje=''">Cerrar</button></div>}
+<div class="guia-busqueda-form"><h2>Buscar Ejemplares por:</h2>
+<label class="guia-campo">Título: <input aria-label="Título" [(ngModel)]="titulo" (keyup.enter)="buscar()" placeholder="Título del texto"></label>
+<label class="guia-campo">Autor: <input aria-label="Nombre del autor" [(ngModel)]="autor" (keyup.enter)="buscar()" placeholder="Nombre y apellidos del autor"></label>
+<label class="guia-campo">Áreas: <select [(ngModel)]="area" (change)="buscar()"><option [ngValue]="0">Seleccionar un Área...</option>@for(a of areas;track a.coda){<option [ngValue]="a.coda">{{a.nombre}}</option>}</select></label>
+<label class="guia-campo">Editorial: <select [(ngModel)]="editorial" (change)="buscar()"><option [ngValue]="0">Seleccionar una Editorial...</option>@for(e of editoriales;track e.code){<option [ngValue]="e.code">{{e.nombre}}</option>}</select></label>
+<label class="guia-campo">Tipo: <select [(ngModel)]="tipo" (change)="buscar()"><option [ngValue]="0">Seleccionar un Tipo...</option>@for(t of tipos;track t.codtipo){<option [ngValue]="t.codtipo">{{t.nombre}}</option>}</select></label>
+<button type="button" class="guia-boton" (click)="buscar()">Buscar</button>
+</div>
+<div class="guia-resultados"><h3>Resultados de Búsqueda:</h3><p class="guia-fila-resumen">Cantidades encontradas: <strong>{{resultados.length}}</strong></p>
+<div class="guia-tabla-wrap"><table class="guia-tabla"><thead><tr><th>Nº</th><th>EJEMPLARES ENCONTRADOS</th><th class="guia-accion">V</th></tr></thead><tbody>
+@for(r of visibles;track $index){<tr><td>{{$index + 1 + (pagina-1)*porPagina}}</td><td>@if(r.docum){<button type="button" class="catalogo-titulo-enlace" (click)="abrirPDF(r.docum)" [disabled]="pdfCargando" title="Abrir documento digital">{{r.titulo}}</button>}@else{<strong>{{r.titulo}}</strong>}
+<div>Autor: {{r.autores}} · Editorial: {{r.editorial}} · Área: {{r.area}}</div></td><td class="guia-accion">@if(r.docum){<button class="guia-icono" type="button" title="Visualizar ejemplar PDF" [disabled]="pdfCargando" (click)="abrirPDF(r.docum)"><img src="img/bootstrap/pdf.svg" alt="Ver PDF"></button>}@else{—}</td></tr>}
+@empty{<tr><td colspan="3" class="guia-vacio">No se encontraron ejemplares digitales con estos filtros.</td></tr>}
+</tbody></table></div>
+<nav class="guia-paginador" aria-label="Páginas de resultados"><button type="button" [disabled]="pagina===1" (click)="pagina=pagina-1">&lt;&lt;</button>@for(n of paginasVisibles;track n){<button type="button" [class.actual]="n===pagina" (click)="pagina=n">{{n}}</button>}<button type="button" [disabled]="pagina===totalPaginas" (click)="pagina=pagina+1">&gt;&gt;</button></nav>
+</div>
+@if(pdfCargando){<div class="guia-estado-mensaje" role="status">Cargando el documento PDF...</div>}
+@if(pdf){<div class="guia-visor-pdf"><h3>Vista del ejemplar seleccionado</h3><iframe title="Visor de documento digital PDF" [src]="pdf"></iframe><div class="guia-centro"><button type="button" class="guia-boton" (click)="cerrarPDF()">Cerrar visualización</button></div></div>}
+</section>
